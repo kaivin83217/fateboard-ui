@@ -1,0 +1,58 @@
+{
+    "Jobdeatils": {
+        "JobSummary": "作业概览",
+        "jobid": "作业ID",
+        "status": "状态",
+        "notes": "备注",
+        "JobDSL": "作业拓扑图",
+        "Runtimeconfig": "运行时配置",
+        "submissiontime": "提交时间",
+        "view": "视图",
+        "role": "角色",
+        "party_ID": "参与方ID",
+        "dataset": "数据集",
+        "host": "数据方:",
+        "guest":"业务方",
+        "starttime": "开始时间",
+        "endtime": "结束时间",
+        "duration": "运行耗时",
+        "dashboard": "控制面板"
+    },
+    "TopologicalDiagram": {
+        "OutputsFromJob": "作业输出",
+        "MainGraph": "拓扑图",
+        "viewdetails": "点击查看详情"
+    },
+    "JobOutput": {
+        "Parameter": "参数列表",
+        "unfoldall": "展开所有",
+        "foldall":"折叠全部",
+        "viewtheoutputs": "查看算法输出",
+        "JobOutDetail": {
+            "summary": "概览",
+            "dataoutput": "数据输出",
+            "log": "日志输出",
+            "refresh": "刷新",
+            "Report": "报告",
+            "Model":"模型",
+            "downLoad": "下载",
+            "Data": "数据"
+        },
+        "ReportDetail": {
+            "Report_Download_Setting": "报告下载设置",
+            "Modify_the_variable_names_as_needed": "按需修改变量名称",
+            "The_changes_will_only_be_applied_to_the_downloaded_files": "修改只会影响下载后的文件",
+            "Add_logic_for_variable": "为变量添加逻辑",
+            "files_will_contain_variables_that_match_the_logic_only": "文件将只包含与逻辑匹配的变量",
+            "enter_an_iv_like:0.01": "输入iv值，例如：0.01",
+            "Select_the_files_you_want_to_download": "选择想要下载的文件",
+            "Download": "下载",
+            "Cancel": "取消"
+        },
+        "DataDetail": {
+            "Data_Download": "数据下载",
+            "Use_the_script_below_to_download_data": "使用下面的脚本下载数据",
+            "Copy": "复制"
+        }
+    }
+}
