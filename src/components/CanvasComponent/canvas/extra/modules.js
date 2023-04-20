@@ -41,8 +41,8 @@ import { measureText } from '../Core/Paths/text'
 const LINEWIDTH = 8
 const COMP_PADDING = 22
 const BACKGROUND = '#ffffff'
-const CHOOSE = '#4159D1'
-const SUCCESS = '#0EC7A5'
+const CHOOSE = '#0EC7A5'
+const SUCCESS = '#4159D1'
 const PROGRESS = 'rgba(36,182,139,0.6)'
 const DISABLE_PROGRESS = 'rgba(187,187,200,0.6)'
 const ERROR = '#FF4F38'
