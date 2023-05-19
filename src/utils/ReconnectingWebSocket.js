@@ -45,16 +45,16 @@ function getHeartCheckObj(ws) {
   return {
     timeout: 60000,
     timer: null,
-    reset: function() {
+    reset: function () {
       clearTimeout(this.timer)
       this.start()
     },
-    start: function() {
+    start: function () {
       this.timer = setTimeout(() => {
         ws.send(JSON.stringify(''))
       }, this.timeout)
     },
-    stop: function() {
+    stop: function () {
       clearTimeout(this.timer)
     }
   }
@@ -70,9 +70,9 @@ export default class ReconnectingWebSocket {
   static CLOSING = WebSocket.CLOSING
   static CLOSE = WebSocket.CLOSE
   static PROTOCOL = isHttps() ? 'wss://' : 'ws://'
-  static baseUrl = `${ReconnectingWebSocket.PROTOCOL}${location.host}`
+  // static baseUrl = `${ReconnectingWebSocket.PROTOCOL}${location.host}`
 
-  // static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
+  static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
 
   constructor(url, protocols, options = {}) {
     this.url = url

@@ -32,7 +32,7 @@ import store from '../store'
 // console.log(window.location.origin)
 const service = axios.create({
   // baseURL: process.env.BASE_API || window.location.origin,
-  baseURL: '/api',
+  baseURL: '/fateboard-ui/api',
   withCredentials: process.env.CORS,
   timeout: 20000 // request timeout
 })
@@ -61,7 +61,7 @@ service.interceptors.response.use(
   response => {
     const data = response.data
     const header = response.headers
-    const codeCheck = function(res) {
+    const codeCheck = function (res) {
       if (res.code === 0) {
         // debugger
         return new Promise(resolve => {
@@ -116,7 +116,7 @@ service.interceptors.response.use(
       const filename = header['content-disposition'] ? header['content-disposition'].split('=')[1] : ''
 
       const reader = new FileReader()
-      reader.addEventListener('loadend', function() {
+      reader.addEventListener('loadend', function () {
         const result = JSON.parse(reader.result)
         if (result.code !== undefined) {
           return codeCheck(result)

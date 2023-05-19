@@ -11,12 +11,12 @@ module.exports = {
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
     proxyTable: {
-      // '/api': {
-      //   target: 'http://1.fateboard.dev.pcp.convcloud.cn:18082',
-      //   changeOrigin: true,
-      //   pathRewrite: { '^/api': '' },
-      //   ws: true
-      // }
+      '/fateboard-ui/api': {
+        target: 'http://1.fateboard.dev.pcp.convcloud.cn:18082',
+        changeOrigin: true,
+        pathRewrite: { '^/api': '' },
+        ws: true
+      }
     },
 
     // Various Dev Server settings

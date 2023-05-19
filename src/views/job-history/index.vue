@@ -4,140 +4,59 @@
  作业id 部分
  -->
 <template>
-  <div
-    class="app-container flex flex-col history-container bg-dark"
-    @click="uploadEditor($event)"
-  >
+  <div class="app-container flex flex-col history-container bg-dark" @click="uploadEditor($event)">
     <!-- <breadcrumb-ext :breads="[{type:'content', val:'Job Overview'}]" /> -->
     <div class="tool-bar flex flex-center flex-end">
       <div class="tool-item">
         <span class="title">Job ID:</span>
-        <el-input
-          v-model="condition.job_id"
-          :size="'mini'"
-          clearable
-          @keyup.native.enter="search"
-          @clear="search"
-        />
+        <el-input v-model="condition.job_id" :size="'mini'" clearable @keyup.native.enter="search" @clear="search" />
       </div>
       <div class="tool-item">
         <span class="title">Role:</span>
-        <el-select
-          v-model="condition.role"
-          :size="'mini'"
-          collapse-tags
-          multiple
-          placeholder
-        >
-          <el-option
-            v-for="item in roleOptions"
-            :key="item.value"
-            :value="item.value"
-            :label="item.label"
-          />
+        <el-select v-model="condition.role" :size="'mini'" collapse-tags multiple placeholder>
+          <el-option v-for="item in roleOptions" :key="item.value" :value="item.value" :label="item.label" />
         </el-select>
       </div>
       <div class="tool-item">
         <span class="title">Party ID:</span>
-        <el-input
-          v-model="condition.party_id"
-          :size="'mini'"
-          clearable
-          @keyup.native.enter="search"
-          @clear="search"
-        />
+        <el-input v-model="condition.party_id" :size="'mini'" clearable @keyup.native.enter="search" @clear="search" />
       </div>
       <div class="tool-item">
         <span class="title">Partner:</span>
-        <el-input
-          v-model="condition.partner"
-          :size="'mini'"
-          clearable
-          @keyup.native.enter="search"
-          @clear="search"
-        />
+        <el-input v-model="condition.partner" :size="'mini'" clearable @keyup.native.enter="search" @clear="search" />
       </div>
       <div class="tool-item">
         <span class="title">Status:</span>
-        <el-select
-          v-model="condition.status"
-          :size="'mini'"
-          collapse-tags
-          multiple
-          placeholder
-        >
-          <el-option
-            v-for="item in statusOptions"
-            :key="item.value"
-            :value="item.value"
-            :label="item.label"
-          />
+        <el-select v-model="condition.status" :size="'mini'" collapse-tags multiple placeholder>
+          <el-option v-for="item in statusOptions" :key="item.value" :value="item.value" :label="item.label" />
         </el-select>
       </div>
       <div class="tool-item">
         <span class="title">Note:</span>
-        <el-input
-          v-model="condition.note"
-          :size="'mini'"
-          clearable
-          @keyup.native.enter="search"
-          @clear="search"
-        />
+        <el-input v-model="condition.note" :size="'mini'" clearable @keyup.native.enter="search" @clear="search" />
       </div>
-      <el-button :size="'mini'" type="primary" round @click="search"
-        >Search</el-button
-      >
+      <el-button :size="'mini'" type="primary" round @click="search">Search</el-button>
     </div>
-    <div
-      v-loading="listLoading"
-      class="flex flex-col space-between table-wrapper"
-    >
-      <el-table
-        ref="currentRowTable"
-        :data="list"
-        :row-class-name="tableRowClassName"
-        :header-row-class-name="'t-header'"
-        fit
-        element-loading-text="Loading"
-        highlight-current-row
-        empty-text="NO DATA"
-        height="100%"
-        @current-change="setCurrentRow"
-        @sort-change="sortChange"
-      >
+    <div v-loading="listLoading" class="flex flex-col space-between table-wrapper">
+      <el-table ref="currentRowTable" :data="list" :row-class-name="tableRowClassName" :header-row-class-name="'t-header'"
+        fit element-loading-text="Loading" highlight-current-row empty-text="NO DATA" height="100%"
+        @current-change="setCurrentRow" @sort-change="sortChange">
         <template v-for="item in tHead">
-          <el-table-column
-            v-if="!item.hidden"
-            :key="item.key"
-            :prop="item.key"
-            :label="item.label"
-            :width="item.width"
-            :min-width="item.minWidth"
-            :sortable="item.sortable"
-            :show-overflow-tooltip="item.label !== 'Notes'"
-            border
-          >
+          <el-table-column v-if="!item.hidden" :key="item.key" :prop="item.key" :label="item.label" :width="item.width"
+            :min-width="item.minWidth" :sortable="item.sortable" :show-overflow-tooltip="item.label !== 'Notes'" border>
             <template slot-scope="scope">
-              <span
-                v-if="item.key === 'jobId'"
-                class="text-primary pointer"
-                @click="
-                  toDetailes(
-                    scope.row[item.key],
-                    scope.row['role'],
-                    scope.row['partyId']
-                  )
-                "
-                >{{ scope.row[item.key] }}</span
-              >
+              <span v-if="item.key === 'jobId'" class="text-primary pointer" @click="
+                toDetailes(
+                  scope.row[item.key],
+                  scope.row['role'],
+                  scope.row['partyId']
+                )
+                ">{{ scope.row[item.key] }}</span>
               <div v-else-if="item.key === 'status'">
                 <div v-if="scope.row.progress || scope.row.progress === 0">
                   <div class="progress-wrapper flex flex-center">
                     <div class="progress-bg">
-                      <div
-                        :style="{ width: `${scope.row.progress}%` }"
-                        class="progress-block"
-                      />
+                      <div :style="{ width: `${scope.row.progress}%` }" class="progress-block" />
                     </div>
                     <span class="progress-text">{{ scope.row.progress }}%</span>
                   </div>
@@ -145,70 +64,40 @@
                 <div v-else>{{ scope.row[item.key] }}</div>
               </div>
               <div v-else-if="item.key === 'notes'">
-                <div
-                  v-if="!scope.row.notesEdit"
-                  class="flex flex-row flex-start flex-center"
-                >
-                  <el-tooltip
-                    :content="scope.row[item.key]"
-                    :disabled="willshowingToolTip(scope)"
-                    effect="dark"
-                    placement="top-end"
-                  >
+                <div v-if="!scope.row.notesEdit" class="flex flex-row flex-start flex-center">
+                  <el-tooltip :content="scope.row[item.key]" :disabled="willshowingToolTip(scope)" effect="dark"
+                    placement="top-end">
                     <span class="notes-showing">{{ scope.row[item.key] }}</span>
                   </el-tooltip>
-                  <icon-hover-and-active
-                    :default-url="icons.normal['edit']"
-                    :hover-url="icons.hover['edit']"
-                    :active-url="icons.active['edit']"
-                    @clickFn="editorNoteForJob(scope)"
-                  />
+                  <icon-hover-and-active :default-url="icons.normal['edit']" :hover-url="icons.hover['edit']"
+                    :active-url="icons.active['edit']" @clickFn="editorNoteForJob(scope)" />
                 </div>
-                <div
-                  v-else-if="scope.row.notesEdit"
-                  class="flex flex-row flex-start flex-center"
-                  @click.stop="stopToTop($event)"
-                >
-                  <el-input
-                    v-model="editorText"
-                    :ref="scope.column.id + '_' + scope.$index"
-                    placeholder="please enter"
-                    class="notes-editor"
-                    @keyup.native.enter="uploadEditor($event)"
-                  />
+                <div v-else-if="scope.row.notesEdit" class="flex flex-row flex-start flex-center"
+                  @click.stop="stopToTop($event)">
+                  <el-input v-model="editorText" :ref="scope.column.id + '_' + scope.$index" placeholder="please enter"
+                    class="notes-editor" @keyup.native.enter="uploadEditor($event)" />
                   <i class="el-icon-check" @click.self="uploadEditor($event)" />
                   <i class="el-icon-close" @click.self="closeEditor(scope)" />
                 </div>
               </div>
               <div v-else-if="item.key === 'action'">
-                <el-button
-                  class="action-button"
-                  type="text"
-                  @click="onRetry(scope.row)"
-                  >{{
-                    scope.row.status === "failed" ||
-                    scope.row.status === "canceled"
-                      ? "retry"
-                      : scope.row.status === "waiting" ||
-                        scope.row.status === "running"
-                      ? "cancel"
-                      : ""
-                  }}</el-button
-                >
+                <el-button class="action-button" type="text" @click="onRetry(scope.row)">{{
+                  scope.row.status === "failed" ||
+                  scope.row.status === "canceled"
+                  ? "retry"
+                  : scope.row.status === "waiting" ||
+                    scope.row.status === "running"
+                    ? "cancel"
+                    : ""
+                }}</el-button>
               </div>
               <span v-else>{{ scope.row[item.key] }}</span>
             </template>
           </el-table-column>
         </template>
       </el-table>
-      <pagination
-        :total="total"
-        :page.sync="page"
-        :layout="'prev, pager, next'"
-        :limit.sync="pageSize"
-        :position="'center'"
-        @pagination="handlePageChange"
-      />
+      <pagination :total="total" :page.sync="page" :layout="'prev, pager, next'" :limit.sync="pageSize"
+        :position="'center'" @pagination="handlePageChange" />
       <!--<header-select :options="roleOptions"/>-->
     </div>
     <confirm ref="confirm" />
@@ -705,30 +594,30 @@ export default {
     },
     onRetry(row) {
       const status = row.status;
-      if (status === "complete" || status === "success") {
+      if (status === "complete" || status === 'success') {
         return;
       }
       const isDone = status === "failed" || status === "canceled";
       const isDoing = status === "running" || status === "waiting";
-      const callback = isDone ? retryJob : isDoing ? killJob : () => {};
+      const callback = isDone ? retryJob : isDoing ? killJob : () => { };
       const confirmText = isDone
         ? [
-            `The job will continue from where it ${status}`,
-            "it may take few seconds to  update job status."
-          ]
+          `The job will continue from where it ${status}`,
+          'it may take few seconds to  update job status.'
+        ]
         : isDoing
-        ? [
+          ? [
             `Are you sure you want to cancel this job?`,
             "You can't undo this action，it may take few seconds to  update job status."
           ]
-        : ["", ""];
+          : ["", ""];
 
       this.$refs.confirm.confirm(...confirmText).then(() => {
         const mid = {
           job_id: row.jobId
         };
         if (isDone) {
-          mid.component_name = "pipeline";
+          mid.component_name = 'pipeline';
         }
         callback(mid).then(() => {
           this.queryList(job => {
@@ -736,17 +625,17 @@ export default {
               job.fJobId !== row.jobId ||
               (isDone
                 ? job.fStatus
-                    .toLowerCase()
-                    .match(new RegExp(`(${["waiting", "running"].join("|")})`))
+                  .toLowerCase()
+                  .match(new RegExp(`(${["waiting", "running"].join("|")})`))
                 : isDoing
-                ? job.fStatus
+                  ? job.fStatus
                     .toLowerCase()
                     .match(
                       new RegExp(
                         `(${["failed", "canceled", "success"].join("|")})`
                       )
                     )
-                : false)
+                  : false)
             );
           });
         });
