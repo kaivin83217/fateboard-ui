@@ -72,7 +72,8 @@ export default class ReconnectingWebSocket {
   static PROTOCOL = isHttps() ? 'wss://' : 'ws://'
   // static baseUrl = `${ReconnectingWebSocket.PROTOCOL}${location.host}`
 
-  static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
+  // static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
+  static baseUrl = `ws://fateboard:8080`
 
   constructor(url, protocols, options = {}) {
     this.url = url

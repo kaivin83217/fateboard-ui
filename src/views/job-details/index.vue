@@ -4,21 +4,12 @@
  content:拓扑图、算子、作业输出页面
  -->
 <template>
-  <div
-    class="app-container details-container bg-dark"
-    @click="notePopover = false"
-  >
+  <div class="app-container details-container bg-dark" @click="notePopover = false">
     <!-- top 去掉 -->
     <!-- <breadcrumb-ext :breads="breads" /> -->
-    <div
-      class="flex flex-row space-between app-content"
-      v-show="!outputVisible"
-    >
+    <div class="flex flex-row space-between app-content" v-show="!outputVisible">
       <section class="section-wrapper prop-section">
-        <div
-          v-loading="summaryLoading"
-          class="section-view job-summary section-summary"
-        >
+        <div v-loading="summaryLoading" class="section-view job-summary section-summary">
           <h3 class="section-title">{{ ChineseJobdeatils.JobSummary }}</h3>
           <ul class="summary-items">
             <li>
@@ -51,101 +42,63 @@
                 {{ ChineseJobdeatils.dataset }}:
               </div>
               <div class="flex flex-col flex-start prop-content prop-dataset">
-                <overflow-tooltip
-                  v-for="(item, index) in showingRoleList"
-                  :key="index"
-                  :content="item"
-                  placement="right"
-                >
+                <overflow-tooltip v-for="(item, index) in showingRoleList" :key="index" :content="item" placement="right">
                   <p class="prop-dataset-item">{{ item }}</p>
                 </overflow-tooltip>
-                <el-popover
-                  v-if="thisRoleList.length > 3"
-                  placement="right-start"
-                  title=""
-                  width="250"
-                  trigger="click"
-                >
+                <el-popover v-if="thisRoleList.length > 3" placement="right-start" title="" width="250" trigger="click">
                   <div class="flex flex-col flex-start">
-                    <span
-                      v-for="(itemRole, indexRole) in thisRoleList"
-                      :key="indexRole"
-                      style="margin-bottom: 6px;"
-                      >{{ itemRole }}</span
-                    >
+                    <span v-for="(itemRole, indexRole) in thisRoleList" :key="indexRole" style="margin-bottom: 6px;">{{
+                      itemRole }}</span>
                   </div>
-                  <p
-                    slot="reference"
-                    class="text-primary tip"
-                    style="margin-bottom:12px;"
-                  >
+                  <p slot="reference" class="text-primary tip" style="margin-bottom:12px;">
                     more
                   </p>
                 </el-popover>
               </div>
             </li>
-            <li
-              v-for="(item, index) in otherRoleList"
-              :key="index"
-              class="inline-row"
-            >
+            <li v-for="(item, index) in otherRoleList" :key="index" class="inline-row">
               <div class="prop inline-prop">
                 {{
                   item.role.toLowerCase() == "host"
-                    ? ChineseJobdeatils.host
-                    : ChineseJobdeatils.guest
+                  ? ChineseJobdeatils.host
+                  : ChineseJobdeatils.guest
                 }}
               </div>
               <div class="flex flex-center prop-content">
                 <p class="value">{{ item.datasetList.length }}</p>
-                <el-popover
-                  placement="right-start"
-                  title=""
-                  width="250"
-                  trigger="click"
-                >
+                <el-popover placement="right-start" title="" width="250" trigger="click">
                   <div>
                     <el-row>
                       <el-col :span="8">
-                        <p
-                          style="margin-bottom: 8px;
+                        <p style="margin-bottom: 8px;
                                 font-weight: bold;
                                 color: #7f7d8e;
                                 height: 18px;
-                                line-height: 18px;"
-                        >
+                                line-height: 18px;">
                           {{ ChineseJobdeatils.party_ID }}
                         </p>
                         <!-- <p v-for="(dataset,index) in item.datasetList" :key="index">{{ dataset.name }}</p> -->
                       </el-col>
                       <el-col :span="12" :offset="4">
-                        <p
-                          style="margin-bottom: 8px;
+                        <p style="margin-bottom: 8px;
                                 font-weight: bold;
                                 color: #7f7d8e;
                                 height: 18px;
-                                line-height: 18px;"
-                        >
+                                line-height: 18px;">
                           {{ ChineseJobdeatils.dataset }}
                         </p>
                         <!-- <p v-for="(dataset,index) in item.datasetList" :key="index">{{ dataset.dataset }}</p> -->
                       </el-col>
                     </el-row>
-                    <el-row
-                      v-for="(dataset, index) in item.datasetList"
-                      :key="index"
-                    >
+                    <el-row v-for="(dataset, index) in item.datasetList" :key="index">
                       <el-col :span="8">
                         <p>{{ dataset.name }}</p>
                       </el-col>
                       <el-col :span="12" :offset="4">
                         <div class="flex flex-col">
-                          <p
-                            v-for="(item, index) in checkDataSetForOther(
-                              dataset.dataset
-                            )"
-                            :key="index"
-                          >
+                          <p v-for="(item, index) in checkDataSetForOther(
+                            dataset.dataset
+                          )" :key="index">
                             {{ item }}
                           </p>
                         </div>
@@ -158,18 +111,12 @@
                 </el-popover>
               </div>
             </li>
-            <li
-              class="inline-row download-link"
-              @click="downloadJobConfig('dsl')"
-            >
+            <li class="inline-row download-link" @click="downloadJobConfig('dsl')">
               {{ ChineseJobdeatils.JobDSL }}&nbsp;
               <i class="el-icon-download" />
             </li>
-            <li
-              :class="{ 'disable-color': role.toLowerCase() === 'arbiter' }"
-              class="inline-row download-link"
-              @click="downloadJobConfig('runtime')"
-            >
+            <li :class="{ 'disable-color': role.toLowerCase() === 'arbiter' }" class="inline-row download-link"
+              @click="downloadJobConfig('runtime')">
               {{ ChineseJobdeatils.Runtimeconfig }}&nbsp;
               <i class="el-icon-download" />
             </li>
@@ -193,121 +140,59 @@
               <p class="prop-content">{{ jobInfo.duration }}</p>
             </li>
           </ul>
-          <button
-            class="dashboard-btn"
-            @click="toDashboard"
-            style="cursor: pointer;"
-          >
+          <button class="dashboard-btn" @click="toDashboard" style="cursor: pointer;">
             {{ ChineseJobdeatils.dashboard }}
           </button>
         </div>
       </section>
 
-      <section
-        class="section-wrapper echart-section"
-        style="  cursor: pointer;"
-      >
+      <section class="section-wrapper echart-section" style="  cursor: pointer;">
         <div class="output-wrapper flex flex-col">
-          <h3 class="section-title">{{ChineseTopologicalDiagram.OutputsFromJob}}</h3>
+          <h3 class="section-title">{{ ChineseTopologicalDiagram.OutputsFromJob }}</h3>
           <!--DAG-->
           <div class="flex flex-row output-content">
             <div class="dag-wrapper overflow-auto">
               <div class="flex flex-row flex-center justift-center">
-                <h4 class="output-title">{{ChineseTopologicalDiagram.MainGraph}}</h4>
+                <h4 class="output-title">{{ ChineseTopologicalDiagram.MainGraph }}</h4>
                 <p class="output-desc">点击查看详情</p>
               </div>
               <!--<div v-if="DAGData" :style="{'min-height':DAGData.component_list.length * 120+'px'}" class="echart-wrapper">-->
               <div v-if="DAGData" class="echart-wrapper">
-                <dag
-                  ref="dagForJobFlow"
-                  :dag-info="DAGData"
-                  @choose="getDagInstance"
-                  @retry="jobRetry"
-                />
+                <dag ref="dagForJobFlow" :dag-info="DAGData" @choose="getDagInstance" @retry="jobRetry" />
               </div>
             </div>
 
-            <div
-              v-loading="paraLoading"
-              class="para-wrapper flex flex-col space-between"
-            >
-              <div
-                class="flex flex-col flex-start para-warpper-content"
-                style="width:100%;"
-              >
-                <h4 class="para-title">{{ChineseJobOutput.Parameter}}({{ parameterCount }})</h4>
-                <div
-                  v-loading="msgLoading"
-                  class="msg bg-dark"
-                  style="display:flex;"
-                >
-                  <el-tree
-                    v-if="treeRefresh"
-                    ref="foldParameterTree"
-                    :data="paramList"
-                    :empty-text="''"
-                    :default-expand-all="treeUnfoldAll"
-                    :props="defaultPropsForTree"
-                    class="bg-dark"
-                  />
-                  <div
-                    v-if="paramList && paramList.length > 0"
-                    class="unfold-tree"
-                    @click.stop="unfoldAll"
-                  >
+            <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between">
+              <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
+                <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4>
+                <div v-loading="msgLoading" class="msg bg-dark" style="display:flex;">
+                  <el-tree v-if="treeRefresh" ref="foldParameterTree" :data="paramList" :empty-text="''"
+                    :default-expand-all="treeUnfoldAll" :props="defaultPropsForTree" class="bg-dark" />
+                  <div v-if="paramList && paramList.length > 0" class="unfold-tree" @click.stop="unfoldAll">
                     {{ treeUnfoldAll ? ChineseJobOutput.foldall : ChineseJobOutput.unfoldall }}
                   </div>
                 </div>
               </div>
-              <el-button
-                :disabled="!componentName"
-                type="primary"
-                round
-                style="height: 32px;line-height: 0;font-size: 14px;border-radius: 2px;width:100%;"
-                @click="visualization"
-              >
-                {{ChineseJobOutput.viewtheoutputs}}
+              <el-button :disabled="!componentName" type="primary" round
+                style="height: 32px;line-height: 0;font-size: 14px;border-radius: 2px;width:100%;" @click="visualization">
+                {{ ChineseJobOutput.viewtheoutputs }}
               </el-button>
             </div>
           </div>
         </div>
       </section>
     </div>
-    <output-dialog
-      ref="outputDialog"
-      :title="outputTitle"
-      :visible="outputVisible"
-      :model-type="modelOutputType"
-      :component-name="componentName"
-      :job-id="jobId"
-      :role="role"
-      :party-id="partyId"
-      :status="jobInfo.status"
-      @closeDialog="closeDialog"
-      @download="handleDownloadDialog"
-      @filterLogic="handleFilterLogic"
-      @cReporter="downloadFile"
-      @dReporter="downloadFile"
-    />
+    <output-dialog ref="outputDialog" :title="outputTitle" :visible="outputVisible" :model-type="modelOutputType"
+      :component-name="componentName" :job-id="jobId" :role="role" :party-id="partyId" :status="jobInfo.status"
+      @closeDialog="closeDialog" @download="handleDownloadDialog" @filterLogic="handleFilterLogic"
+      @cReporter="downloadFile" @dReporter="downloadFile" />
 
-    <download-report
-      ref="downloadReport"
-      :download-list="downloadList"
-      :use-logic="useLogic"
-      :table-data="variableMap"
-      @download="handleBeforeDownload"
-      @filterLogic="handleFilterLogic"
-    />
+    <download-report ref="downloadReport" :download-list="downloadList" :use-logic="useLogic" :table-data="variableMap"
+      @download="handleBeforeDownload" @filterLogic="handleFilterLogic" />
 
     <download-data ref="downloadData" />
 
-    <canvas
-      v-show="false"
-      id="historyForDetail"
-      width="1"
-      height="1"
-      style="width:1px;height:1px"
-    />
+    <canvas v-show="false" id="historyForDetail" width="1" height="1" style="width:1px;height:1px" />
     <confirm ref="confirm" class="confirm-dialog" />
   </div>
 </template>
@@ -332,6 +217,8 @@
  */
 
 import { parseTime, formatSeconds } from "@/utils";
+import Cookies from 'js-cookie'
+import { getToken } from '@/utils/auth.js'
 import {
   getComponentPara,
   getComponentCommand,
@@ -413,7 +300,7 @@ export default {
       variableMap: [],
       ChineseJobdeatils: {},
       ChineseTopologicalDiagram: {},
-      ChineseJobOutput:{}
+      ChineseJobOutput: {}
     };
   },
   computed: {
@@ -501,7 +388,7 @@ export default {
       this.summaryLoading = false;
     }
   },
-  mounted() {},
+  mounted() { },
   updated() {
     const dom = document.getElementById("sectionWrapperScroll");
     if (this.refreshCheck) {
@@ -683,7 +570,7 @@ export default {
           this.paraLoading = false;
           const d = JSON.parse(res.data);
           // this.paraData = JSON.stringify(res.data, null, 2)
-          const checkLevels = function(obj) {
+          const checkLevels = function (obj) {
             const finalParameter = [];
             for (const key in obj) {
               const midObj = {};
@@ -1038,15 +925,18 @@ export default {
 
 <style lang="scss">
 @import "../../styles/details";
+
 .confirm-dialog {
   .el-dialog {
     height: auto !important;
+
     .el-dialog__body {
       height: auto !important;
       padding: 30px 20px;
     }
   }
 }
+
 .download-link {
   font-size: 12px;
   color: #4159d1;
@@ -1054,6 +944,7 @@ export default {
   text-decoration: underline;
   font-weight: bold;
 }
+
 .disable-color {
   color: #c6c8cc;
   cursor: default;

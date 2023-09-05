@@ -14,7 +14,8 @@ module.exports = {
       '/fateboard-ui/api': {
         target: 'http://1.fateboard.dev.pcp.convcloud.cn:18082',
         changeOrigin: true,
-        pathRewrite: { '^/api': '' },
+        // pathRewrite: { '^/api': '' },
+        pathRewrite: { '/fateboard-ui/api': '' },
         ws: true
       }
     },
