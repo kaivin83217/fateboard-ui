@@ -95,7 +95,7 @@ export default {
           console.warn(`Missing required parameters`)
         }
         this.ws = new ReconnectingWebSocket(
-          `/fateboard-ui/websocket/log/new/${jobId}/${role}/${partyId}/${componentName}`
+          `/fateboard-ui/log/new/${jobId}/${role}/${partyId}/${componentName}`
         )
         this.ws.addEventListener('message', event => {
           this.handleLogMessage(JSON.parse(event.data))

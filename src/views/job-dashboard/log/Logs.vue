@@ -250,7 +250,7 @@ export default {
           console.warn(`Missing required parameters`);
         }
         this.ws = new ReconnectingWebSocket(
-          `/fateboard-ui/websocket/log/new/${jobId}/${role}/${partyId}/default`
+          `/fateboard-ui/log/new/${jobId}/${role}/${partyId}/default`
         );
         this.ws.addEventListener("message", event => {
           const res = { data: JSON.parse(event.data) };
