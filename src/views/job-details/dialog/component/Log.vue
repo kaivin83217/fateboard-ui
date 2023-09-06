@@ -95,7 +95,7 @@ export default {
           console.warn(`Missing required parameters`)
         }
         this.ws = new ReconnectingWebSocket(
-          `/log/new/${jobId}/${role}/${partyId}/${componentName}`
+          `/fateboard-ui/websocket/log/new/${jobId}/${role}/${partyId}/${componentName}`
         )
         this.ws.addEventListener('message', event => {
           this.handleLogMessage(JSON.parse(event.data))
@@ -130,11 +130,11 @@ export default {
     onSizePull() {
       const pull = () => {
         this.ws &&
-        this.ws.send(
-          JSON.stringify({
-            type: 'logSize'
-          })
-        )
+          this.ws.send(
+            JSON.stringify({
+              type: 'logSize'
+            })
+          )
       }
       pull()
       this.sizeInterval = setInterval(pull, 10000)
@@ -162,13 +162,13 @@ export default {
           return
         }
         this.ws &&
-					this.ws.send(
-					  JSON.stringify({
-					    type: this.logType,
-					    begin,
-					    end
-					  })
-					)
+          this.ws.send(
+            JSON.stringify({
+              type: this.logType,
+              begin,
+              end
+            })
+          )
       } else {
         this.logs = []
       }
@@ -219,5 +219,4 @@ export default {
 }
 </script>
 
-<style>
-</style>
+<style></style>
