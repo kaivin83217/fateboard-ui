@@ -73,7 +73,7 @@ export default class ReconnectingWebSocket {
   // static baseUrl = `${ReconnectingWebSocket.PROTOCOL}${location.host}`
 
   // static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
-  static baseUrl = `ws://fateboard:8080`
+  static baseUrl = `ws://fateboard-ui/api/`
 
   constructor(url, protocols, options = {}) {
     this.url = url
@@ -111,7 +111,17 @@ export default class ReconnectingWebSocket {
       this.reconnectAttempts = 0
     }
     if (!this.ws) {
-      this.ws = new WebSocket(ReconnectingWebSocket.baseUrl + this.url, this.protocols)
+      // this.ws = new WebSocket(ReconnectingWebSocket.baseUrl + this.url, this.protocols)
+      let loc = window.location, new_uri;
+      if (loc.protocol === "https:") {
+        new_uri = "wss:";
+
+      } else {
+        new_uri = "ws:";
+      }
+
+      // this.ws = new WebSocket(ReconnectingWebSocket.baseUrl + this.url, this.protocols)
+      this.ws = new WebSocket(new_uri += "//" + loc.host + this.url, this.protocols)
     }
 
     const ws = this.ws
