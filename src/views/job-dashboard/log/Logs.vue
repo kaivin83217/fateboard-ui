@@ -8,71 +8,38 @@
     <!-- main tab -->
     <div class="flex flex-row flex-center flex-start">
       <div class="log-type flex flex-row">
-        <span
-          v-for="(value, key) in mainTabs"
-          :key="key"
-          :class="{ 'type-name-active': currentMainTab === key }"
-          class="type-name"
-          @click="changeMainTab(key)"
-        >
+        <span v-for="(value, key) in mainTabs" :key="key" :class="{ 'type-name-active': currentMainTab === key }"
+          class="type-name" @click="changeMainTab(key)">
           {{ key | capitalize }}
         </span>
       </div>
-      <el-select
-        v-if="instanceSelection.length > 1"
-        v-model="currentInstanceId"
-        :size="'mini'"
-      >
-        <el-option
-          v-for="item in instanceSelection"
-          :key="item.value"
-          :label="item.label"
-          :value="item.value"
-        />
+      <el-select v-if="instanceSelection.length > 1" v-model="currentInstanceId" :size="'mini'">
+        <el-option v-for="item in instanceSelection" :key="item.value" :label="item.label" :value="item.value" />
       </el-select>
     </div>
 
     <!-- sub tab -->
     <section class="log-section flex flex-col">
       <div class="flex flex-row flex-start">
-        <div
-          v-for="(item, key) in mainTabs[currentMainTab].tabs"
-          :key="key"
-          :class="{ 'tip-choose-active': currentLogType === key }"
-          class="tip-choose flex flex-row"
-          @click="changeSubTab(key)"
-        >
-          <span class="tip-content">{{ item }}{{ counts[key]>0?counts[key]:''}}</span>
+        <div v-for="(item, key) in mainTabs[currentMainTab].tabs" :key="key"
+          :class="{ 'tip-choose-active': currentLogType === key }" class="tip-choose flex flex-row"
+          @click="changeSubTab(key)">
+          <span class="tip-content">{{ item }}{{ counts[key] > 0 ? counts[key] : '' }}</span>
           <span v-if="counts[key] > 0" :class="item" class="tip-count">{{
             counts[key]
           }}</span>
         </div>
       </div>
       <div class="log-containers">
-        <log
-          v-for="type in LOG_TYPES"
-          v-show="currentLogType === type"
-          :key="type"
-          :logs="logs[type + '_' + currentInstanceId]"
-          @scroll-top="handleScrollTop(type)"
-        />
+        <log v-for="type in LOG_TYPES" v-show="currentLogType === type" :key="type"
+          :logs="logs[type + '_' + currentInstanceId]" @scroll-top="handleScrollTop(type)" />
       </div>
     </section>
     <div ref="checklog" class="log-extend flex flex-center justify-center">
-      <icon-hover-and-active
-        v-show="expandAll"
-        :default-url="icons.normal['dashBoardFold']"
-        :hover-url="icons.hover['dashBoardFold']"
-        :active-url="icons.active['dashBoardFold']"
-        @clickFn="toggle"
-      />
-      <icon-hover-and-active
-        v-show="!expandAll"
-        :default-url="icons.normal['dashBoardUnfold']"
-        :hover-url="icons.hover['dashBoardUnfold']"
-        :active-url="icons.active['dashBoardUnfold']"
-        @clickFn="toggle"
-      />
+      <icon-hover-and-active v-show="expandAll" :default-url="icons.normal['dashBoardFold']"
+        :hover-url="icons.hover['dashBoardFold']" :active-url="icons.active['dashBoardFold']" @clickFn="toggle" />
+      <icon-hover-and-active v-show="!expandAll" :default-url="icons.normal['dashBoardUnfold']"
+        :hover-url="icons.hover['dashBoardUnfold']" :active-url="icons.active['dashBoardUnfold']" @clickFn="toggle" />
     </div>
   </div>
 </template>
@@ -283,7 +250,7 @@ export default {
           console.warn(`Missing required parameters`);
         }
         this.ws = new ReconnectingWebSocket(
-          `/log/new/${jobId}/${role}/${partyId}/default`
+          `/fateboard-ui/websocket/log/new/${jobId}/${role}/${partyId}/default`
         );
         this.ws.addEventListener("message", event => {
           const res = { data: JSON.parse(event.data) };
@@ -434,11 +401,13 @@ export default {
 .log-expanded {
   height: calc(100% - 28px) !important;
 }
+
 .log-section {
   width: calc(100% - 48px);
   height: calc(100% - 93px);
   position: absolute;
   background: #fff;
+
   .tip-choose {
     display: flex;
     align-items: center;
@@ -449,11 +418,13 @@ export default {
     line-height: $h;
     border-radius: $h;
     cursor: pointer;
+
     .tip-content {
       padding: 0 8px 0 0;
       font-size: 14px;
       color: #6a6c75;
     }
+
     .tip-count {
       min-width: 16px;
       height: 16px;
@@ -463,18 +434,23 @@ export default {
       text-align: center;
       color: #fff;
     }
+
     .error {
       background: #ff4f38;
     }
+
     .warning {
       background: #fccf19;
     }
+
     .info {
       background: #0ec7a5;
     }
+
     .debug {
       background: #4159d1;
     }
+
     &:hover {
       .tip-content {
         color: #4159d1;
@@ -482,11 +458,13 @@ export default {
       }
     }
   }
+
   .tip-choose-active {
     .tip-content {
       color: #4159d1;
     }
   }
+
   .log-containers {
     height: 100%;
     padding: 0px 12px 0px 0px;
@@ -496,6 +474,7 @@ export default {
     position: relative;
   }
 }
+
 .el-icon-back {
   position: absolute;
   right: 0;
