@@ -73,7 +73,7 @@ export default class ReconnectingWebSocket {
   // static baseUrl = `${ReconnectingWebSocket.PROTOCOL}${location.host}`
 
   // static baseUrl = `ws://1.fateboard.dev.pcp.convcloud.cn:18082`
-  static baseUrl = `ws://fateboard-ui/api/`
+  // static baseUrl = `ws://fateboard-ui/api/`
 
   constructor(url, protocols, options = {}) {
     this.url = url

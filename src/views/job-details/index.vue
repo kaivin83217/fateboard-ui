@@ -699,7 +699,7 @@ export default {
           console.warn(`Missing required parameters`);
         }
         this.ws = new ReconnectingWebSocket(
-          `/websocket/progress/${jobId}/${role}/${partyId}`
+          `/fateboard-ui/websocket/progress/${jobId}/${role}/${partyId}`
         );
         this.summaryLoading = true;
         this.ws.addEventListener("message", event => {
