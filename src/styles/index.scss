@@ -15,12 +15,14 @@ $primary: #4159D1;
   margin: 0;
   //font-size: 16px;
 }
+
 *::-webkit-scrollbar {
   background-color: #F8F9FA;
   width: 10px;
   height: 6px;
   border-radius: 5px;
 }
+
 *::-webkit-scrollbar-thumb {
   background: #DCDDE0;
   width: 10px;
@@ -32,6 +34,7 @@ html {
   height: 100%;
   box-sizing: border-box;
 }
+
 body {
   height: 100%;
   margin: 0;
@@ -42,12 +45,14 @@ body {
   font-family: Arial, sans-serif;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
-  
+
   background-color: $gray-light;
 }
-pre{
+
+pre {
   font-family: Arial, sans-serif;
 }
+
 label {
   font-weight: 700;
 }
@@ -88,7 +93,8 @@ a:hover {
   text-decoration: none;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -109,11 +115,13 @@ ul, ol {
 
 .app-container {
   @media (min-width: 1500px) {
-    width: 1442px;
+    width: 100%;
   }
+
   @media (min-width:1100px) and (max-width: 1500px) {
     width: 1082px;
   }
+
   @media (max-width: 1100px) {
     width: 722px;
   }
@@ -252,24 +260,30 @@ ul, ol {
 .circle {
   border-radius: 50%;
 }
-.overflow-ellipsis{
+
+.overflow-ellipsis {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.overflow-hidden{
+
+.overflow-hidden {
   overflow: hidden;
 }
-.overflow-auto{
+
+.overflow-auto {
   overflow: auto;
 }
-.common-table-header{
+
+.common-table-header {
   background: #f00;
 }
-.common-index-cell{
+
+.common-index-cell {
   background: #00f;
 }
-.common-cell{
+
+.common-cell {
   background: #0f0;
 }
 
