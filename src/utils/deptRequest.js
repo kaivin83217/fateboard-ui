@@ -41,7 +41,6 @@ service.interceptors.request.use(
   config => {
     // Do something before request is sent
     const token = localStorage.getItem('token')
-    console.log(token);
     if (token) {
       config.headers['Authorization'] = token
     }

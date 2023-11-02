@@ -204,8 +204,8 @@ export default {
       const data = await getBoardInfo()
       // 请求返回后台信息
       this.login({
-        username: 'admin',
-        password: 'admin'
+        username: data.username,
+        password: data.password
       })
         .then(val => {
           afterRequest(true)
