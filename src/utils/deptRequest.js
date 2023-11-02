@@ -62,8 +62,10 @@ service.interceptors.response.use(
   response => {
     const data = response.data
     const header = response.headers
+
     const codeCheck = function (res) {
-      if (res.code === 0) {
+      console.log(res, 'RES');
+      if (Number(res.code) === 0) {
         // debugger
         return new Promise(resolve => {
           // if (store.getters.isOpenReqSimulate) {
@@ -72,7 +74,7 @@ service.interceptors.response.use(
           //     // console.log('util.request: response:', res)
           //   }, 1000)
           // } else {
-          resolve(res)
+          resolve(res.data)
           // console.log('util.request: response:', res)
           // }
         })
