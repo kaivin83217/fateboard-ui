@@ -1,32 +1,20 @@
 <template>
   <div class="app-container login-container flex flex-col flex-center">
-    <span class="title">Welcome to FATEBoard</span>
+    <!-- <span class="title">Welcome to FATEBoard</span> -->
     <!-- 当前登录提示内容 -->
-    <hint
-      :type="hintType"
-      :text="hintMsg"
-      :class="{
-        ['hint_'+hintType]: !!hintMsg
-      }"
-      class="hint"
-    >
+    <hint :type="hintType" :text="hintMsg" :class="{
+      ['hint_' + hintType]: !!hintMsg
+    }" class="hint">
       <i slot="prefix" :class="'el-icon-' + hintType" />
     </hint>
     <!-- username -->
     <el-form size="mini">
       <el-form-item>
-        <el-input
-          v-model="username"
-          :class="{
-            ['input_'+hintType]: usernameHint
-          }"
-          size="mini"
-          placeholder="Username/Email/Phone"
-          class="input"
-          @select="handleSelector"
-          @input="errorHintHide"
-        >
-          <!-- <template slot-scope="{ item }">
+        <!-- <el-input v-model="username" :class="{
+          ['input_' + hintType]: usernameHint
+        }" size="mini" placeholder="Username/Email/Phone" class="input" @select="handleSelector"
+          @input="errorHintHide"> -->
+        <!-- <template slot-scope="{ item }">
             <div class="auto-container">
               <div class="auto-info">
                 <div class="name">{{ item.username }}</div>
@@ -35,28 +23,15 @@
               <span v-if="item.default" class="hint-def">(Default)</span>
             </div>
           </template> -->
-        </el-input>
+        <!-- </el-input> -->
       </el-form-item>
       <el-form-item>
         <!-- password -->
-        <el-input
-          v-model="password"
-          :type="inputType"
-          :class="{
-            ['input_'+hintType]: passwordHint
-          }"
-          placeholder="password"
-          size="mini"
-          class="input"
-          @input="errorHintHide"
-        >
-          <img
-            slot="suffix"
-            :src="inputType==='text' ? eyeOnSee : eyeUnSee"
-            class="eye_hint"
-            @click="exchangeType"
-          >
-        </el-input>
+        <!-- <el-input v-model="password" :type="inputType" :class="{
+          ['input_' + hintType]: passwordHint
+        }" placeholder="password" size="mini" class="input" @input="errorHintHide">
+          <img slot="suffix" :src="inputType === 'text' ? eyeOnSee : eyeUnSee" class="eye_hint" @click="exchangeType">
+        </el-input> -->
       </el-form-item>
       <!-- 缓存当前账号 -->
       <!-- <el-form-item>
@@ -64,7 +39,8 @@
       </el-form-item> -->
       <!-- login -->
       <el-form-item class="form-item-center">
-        <el-button :type="btnType" :disabled="btnDisable" size="mini" class="btn" @click="signIn">Sign in</el-button>
+        <el-button :type="btnType" :disabled="btnDisable" class="btn" @click="signIn"
+          style="width: 150px;height: 100px;font-size: 24px;">重新登陆</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -90,6 +66,7 @@
  */
 import Hint from './hint'
 import { mapActions } from 'vuex'
+import { getBoardInfo } from '../../api/dept.api'
 function checkedLoginState(that) {
   const user = localStorage.getItem('CurrentUser') // 用户信息
   if (user) {
@@ -199,17 +176,17 @@ export default {
       localStorage.setItem('AccountCache', JSON.stringify(this.selectable))
     },
 
-    signIn() {
-      if (!this.username) {
-        this.errorHint('username should not be empty')
-        this.usernameHint = true
-        return false
-      }
-      if (!this.password) {
-        this.errorHint('password should not be empty')
-        this.passwordHint = true
-        return false
-      }
+    async signIn() {
+      // if (!this.username) {
+      //   this.errorHint('username should not be empty')
+      //   this.usernameHint = true
+      //   return false
+      // }
+      // if (!this.password) {
+      //   this.errorHint('password should not be empty')
+      //   this.passwordHint = true
+      //   return false
+      // }
       const afterRequest = bool => {
         if (bool) {
           if (this.willCache) {
@@ -224,10 +201,11 @@ export default {
           this.passwordHint = true
         }
       }
+      const data = await getBoardInfo()
       // 请求返回后台信息
       this.login({
-        username: this.username,
-        password: this.password
+        username: 'admin',
+        password: 'admin'
       })
         .then(val => {
           afterRequest(true)
@@ -261,67 +239,83 @@ export default {
 
 <style scoped lang="scss">
 .login-container {
-	height: 100%;
-	margin-top: 24px;
-	.title {
-		background: linear-gradient(159deg, #5e7feb 0%, #0ec7a5 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		font-size: 50px;
-		margin-top: 10%;
-	}
-	.hint {
-		min-height: 20px;
-		margin-top: 30px;
-		i {
-			height: 100%;
-			margin-right: 12px;
-		}
-	}
-	.hint_error {
-		i {
-			color: #ff4f38 !important;
-		}
-	}
-	.hint_warning {
-		i {
-			color: #ff4f38 !important;
-		}
-	}
-	.input {
-		width: 30%;
-		min-width: 300px;
-	}
-	.input_error {
-		input {
-			border-color: #ffd1cb !important;
-		}
-	}
-	.input_warning {
-		input {
-			border-color: #ffd1cb !important;
-		}
-	}
-	.eye_hint {
-		width: 20px;
-		height: 100%;
-	}
+  height: 100%;
+  margin-top: 24px;
+
+  .title {
+    background: linear-gradient(159deg, #5e7feb 0%, #0ec7a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 50px;
+    margin-top: 10%;
+  }
+
+  .hint {
+    min-height: 20px;
+    margin-top: 30px;
+
+    i {
+      height: 100%;
+      margin-right: 12px;
+    }
+  }
+
+  .hint_error {
+    i {
+      color: #ff4f38 !important;
+    }
+  }
+
+  .hint_warning {
+    i {
+      color: #ff4f38 !important;
+    }
+  }
+
+  .input {
+    width: 30%;
+    min-width: 300px;
+  }
+
+  .input_error {
+    input {
+      border-color: #ffd1cb !important;
+    }
+  }
+
+  .input_warning {
+    input {
+      border-color: #ffd1cb !important;
+    }
+  }
+
+  .eye_hint {
+    width: 20px;
+    height: 100%;
+  }
 }
+
 .auto-container {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	.auto-info {
-		display: flex;
-		justify-content: space-between;
-		flex-direction: column;
-		align-items: flex-start;
-	}
-	.hint-def {
-		color: #bbb;
-	}
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .auto-info {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hint-def {
+    color: #bbb;
+  }
 }
+
 .form-item-center {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   justify-content: center;
 }

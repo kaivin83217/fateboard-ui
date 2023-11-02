@@ -39,12 +39,13 @@ export default {
 
 <style scoped>
 .app-main {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	height: calc(100vh - 48px);
-	position: relative;
-	overflow: auto;
-	padding: 0 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100vh - 48px);
+  position: relative;
+  overflow: auto;
+  /* padding: 0 50px; */
+  background-image: url(../../../assets/bg.png);
 }
 </style>
