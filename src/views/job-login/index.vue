@@ -39,8 +39,8 @@
       </el-form-item> -->
       <!-- login -->
       <el-form-item class="form-item-center">
-        <el-button :type="btnType" :disabled="btnDisable" class="btn" @click="signIn"
-          style="width: 150px;height: 100px;font-size: 24px;">重新登陆</el-button>
+        <el-button :type="btnType" class="btn" @click="signIn"
+          style="width: 300px;height: 100%;background: linear-gradient(216deg, #96bcff 0%, #4376ff 100%);">重新登陆</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -319,7 +319,9 @@ export default {
 .form-item-center {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 38px;
   display: flex;
   justify-content: center;
 }

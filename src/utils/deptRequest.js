@@ -64,7 +64,6 @@ service.interceptors.response.use(
     const header = response.headers
 
     const codeCheck = function (res) {
-      console.log(res, 'RES');
       if (Number(res.code) === 0) {
         // debugger
         return new Promise(resolve => {
