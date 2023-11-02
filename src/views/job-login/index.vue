@@ -187,32 +187,36 @@ export default {
       //   this.passwordHint = true
       //   return false
       // }
-      const afterRequest = bool => {
-        if (bool) {
-          if (this.willCache) {
-            // this.setAccount()
+      try {
+        const afterRequest = bool => {
+          if (bool) {
+            if (this.willCache) {
+              // this.setAccount()
+            }
+            this.$router.push({
+              name: 'RUNNING'
+            })
+          } else {
+            this.errorHint('Incorrect username or password')
+            this.usernameHint = true
+            this.passwordHint = true
           }
-          this.$router.push({
-            name: 'RUNNING'
-          })
-        } else {
-          this.errorHint('Incorrect username or password')
-          this.usernameHint = true
-          this.passwordHint = true
         }
+        const { data } = await getBoardInfo()
+        // 请求返回后台信息
+        this.login({
+          username: data.username,
+          password: data.password
+        })
+          .then(val => {
+            afterRequest(true)
+          })
+          .catch(() => {
+            afterRequest(false)
+          })
+      } catch (error) {
+        console.error(error);
       }
-      const data = await getBoardInfo()
-      // 请求返回后台信息
-      this.login({
-        username: data.username,
-        password: data.password
-      })
-        .then(val => {
-          afterRequest(true)
-        })
-        .catch(() => {
-          afterRequest(false)
-        })
     },
 
     errorHint(msg, type) {
