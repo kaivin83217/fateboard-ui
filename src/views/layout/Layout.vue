@@ -2,7 +2,7 @@
   <div :class="classObj" class="app-wrapper">
     <!--<div v-if="device==='mobile' && sidebar.opened" class="drawer-bg" @click="handleClickOutside"/>-->
     <!--<sidebar class="sidebar-container"/>-->
-    <div class>
+    <div style="height: 100%;" class>
       <navbar />
       <app-main />
     </div>
@@ -67,23 +67,26 @@ export default {
 @import 'src/styles/mixin.scss';
 
 .app-wrapper {
-	@include clearfix;
-	position: relative;
-	height: 100%;
-	width: 100%;
-	&.mobile.openSidebar {
-		position: fixed;
-		top: 0;
-	}
+  @include clearfix;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background-color: #fff;
+  overflow: hidden;
+
+  &.mobile.openSidebar {
+    position: fixed;
+    top: 0;
+  }
 }
 
 .drawer-bg {
-	background: #000;
-	opacity: 0.3;
-	width: 100%;
-	top: 0;
-	height: 100%;
-	position: absolute;
-	z-index: 999;
+  background: #000;
+  opacity: 0.3;
+  width: 100%;
+  top: 0;
+  height: 100%;
+  position: absolute;
+  z-index: 999;
 }
 </style>

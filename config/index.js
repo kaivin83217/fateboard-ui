@@ -11,8 +11,8 @@ module.exports = {
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
     proxyTable: {
-      '/workspace/api': {
-        target: 'http://1.workspace-ui.dev.pcp.convcloud.cn:18082',
+      '/fate-api/api': {
+        target: 'http://1.fate-api.dev.pcp.convcloud.cn:18082',
         changeOrigin: true,
       },
       '/fateboard-ui/api': {
@@ -20,6 +20,16 @@ module.exports = {
         changeOrigin: true,
         // pathRewrite: { '^/api': '' },
         pathRewrite: { '/fateboard-ui/api': '' },
+        ws: true
+      },
+      '/fateboard-ui/websocket': {
+        target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        changeOrigin: true,
+        ws: true
+      },
+      '/fateboard-ui/log': {
+        target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        changeOrigin: true,
         ws: true
       },
     },

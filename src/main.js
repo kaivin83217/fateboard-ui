@@ -20,7 +20,7 @@
 // import 'normalize.css/normalize.css' // A modern alternative to CSS resets
 import Vue from 'vue'
 window.Vue = Vue
-// import 'element-ui/lib/theme-chalk/index.css'
+import 'element-ui/lib/theme-chalk/index.css'
 import './theme/index.css'
 import 'babel-polyfill'
 import ElementUI from 'element-ui'

@@ -6,10 +6,10 @@
 <template>
   <div :class="{ 'log-expanded': expandAll }" class="log-wrapper">
     <!-- main tab -->
-    <div class="flex flex-row flex-center flex-start">
-      <div class="log-type flex flex-row">
+    <div class="flex flex-row flex-center flex-start" style="background-color: #f5f5f5;height: 34px;">
+      <div class="log-type flex flex-row" style="">
         <span v-for="(value, key) in mainTabs" :key="key" :class="{ 'type-name-active': currentMainTab === key }"
-          class="type-name" @click="changeMainTab(key)">
+          class="type-name" style="margin-right: 10px;" @click="changeMainTab(key)">
           {{ key | capitalize }}
         </span>
       </div>
@@ -20,7 +20,7 @@
 
     <!-- sub tab -->
     <section class="log-section flex flex-col">
-      <div class="flex flex-row flex-start">
+      <div class="flex flex-row flex-start" style="background-color: #fafafc;">
         <div v-for="(item, key) in mainTabs[currentMainTab].tabs" :key="key"
           :class="{ 'tip-choose-active': currentLogType === key }" class="tip-choose flex flex-row"
           @click="changeSubTab(key)">
@@ -35,12 +35,6 @@
           :logs="logs[type + '_' + currentInstanceId]" @scroll-top="handleScrollTop(type)" />
       </div>
     </section>
-    <div ref="checklog" class="log-extend flex flex-center justify-center">
-      <icon-hover-and-active v-show="expandAll" :default-url="icons.normal['dashBoardFold']"
-        :hover-url="icons.hover['dashBoardFold']" :active-url="icons.active['dashBoardFold']" @clickFn="toggle" />
-      <icon-hover-and-active v-show="!expandAll" :default-url="icons.normal['dashBoardUnfold']"
-        :hover-url="icons.hover['dashBoardUnfold']" :active-url="icons.active['dashBoardUnfold']" @clickFn="toggle" />
-    </div>
   </div>
 </template>
 
@@ -67,7 +61,7 @@ import { mapGetters } from "vuex";
 import IconHoverAndActive from "@/components/IconHoverAndActive";
 import Log from "@/components/Log";
 import ReconnectingWebSocket from "@/utils/ReconnectingWebSocket";
-import { getInstanceId } from "../../../api/chart";
+import { getInstanceId } from "@/api/chart";
 const LOG_TYPES = [
   "partyError",
   "partyWarning",
@@ -178,7 +172,7 @@ export default {
         });
       }
       return list;
-    }
+    },
   },
   watch: {
     logSizeHasRecevied(val) {
@@ -404,9 +398,9 @@ export default {
 
 .log-section {
   width: calc(100% - 48px);
-  height: calc(100% - 93px);
+  height: 100%;
   position: absolute;
-  background: #fff;
+
 
   .tip-choose {
     display: flex;
@@ -468,11 +462,30 @@ export default {
   .log-containers {
     height: 100%;
     padding: 0px 12px 0px 0px;
-    margin-top: 15px;
     overflow: auto;
     width: 100%;
     position: relative;
+    background-color: #fafafc;
   }
+
+  .log-content {
+    background-color: #fafafc;
+  }
+}
+
+.type-name {
+  width: 100%;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  padding: 0 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.type-name-active {
+  background-color: #fff;
+  border-top: 2px solid #0068fa;
 }
 
 .el-icon-back {

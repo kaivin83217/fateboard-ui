@@ -1,13 +1,8 @@
 <template>
   <div class="combination__container">
-    <template v-for="(item,index) in cList">
-      <component
-        :ref="'comp' + index"
-        :is="item.component"
-        :options="item.options"
-        :key="index"
-        @reporter="groupDataReporter"
-      />
+    <template v-for="(item, index) in cList">
+      <component :ref="'comp' + index" :is="item.component" :options="item.options" :key="index"
+        @reporter="groupDataReporter" />
     </template>
     <div v-if="cList.length === 0" class="template_nodata">No Data</div>
   </div>
@@ -156,18 +151,19 @@ export default {
 
 <style lang="scss" scoped>
 @import '../../../../styles/position';
+
 .combination__container {
-	width: 100%;
-	height: 100%;
-	position: relative;
+  width: 100%;
+  // height: 100%;
+  position: relative;
 }
 
 .template_nodata {
-	@include flex(column, center, center);
-	width: 100%;
-	min-height: 200px;
-	font-size: 1.45em;
-	font-weight: bold;
+  @include flex(column, center, center);
+  width: 100%;
+  min-height: 200px;
+  font-size: 1.45em;
+  font-weight: bold;
 }
 </style>
 

@@ -80,7 +80,7 @@ export function formatSeconds(seconds, milisecond = true) {
   let h = Math.floor(seconds / 3600)
   let m = Math.floor((seconds / 60 % 60))
   let s = Math.floor((seconds % 60))
-  const formatNum = function(num) {
+  const formatNum = function (num) {
     let str = ''
     if (num < 1) {
       str = '00'
@@ -122,7 +122,7 @@ export function initWebSocket(url, onopen, onmessage, onclose = null) {
       console.log('websoket error:', e)
     }
   }
-  instance.onclose = function() {
+  instance.onclose = function () {
   }
   return instance
 }
@@ -364,7 +364,7 @@ export function getTime(type) {
 export function debounce(func, wait, immediate) {
   let timeout, args, context, timestamp, result
 
-  const later = function() {
+  const later = function () {
     // 据上一次触发时间间隔
     const last = +new Date() - timestamp
 
@@ -380,7 +380,7 @@ export function debounce(func, wait, immediate) {
     }
   }
 
-  return function(...args) {
+  return function (...args) {
     context = this
     timestamp = +new Date()
     const callNow = immediate && !timeout
@@ -460,7 +460,7 @@ export function removeClass(ele, cls) {
 }
 
 export function getTableClassFn(className) {
-  return function(row, rowIndex) {
+  return function (row, rowIndex) {
     console.log(row, rowIndex)
     return className
   }
@@ -504,3 +504,4 @@ export function fromEntries(entries) {
   })
   return result
 }
+

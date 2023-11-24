@@ -12,15 +12,18 @@ $link: #409eff;
 
 .details-container {
   height: 100%;
+
   .top {
     padding-bottom: 5px;
     margin-bottom: 20px;
     line-height: 25px;
     border-bottom: 1px solid;
+
     .link {
       color: $link;
     }
   }
+
   .dashboard-link {
     color: #494ece;
     font-size: 1.14em;
@@ -30,8 +33,10 @@ $link: #409eff;
     cursor: pointer;
     padding-left: 5px;
   }
+
   .section-wrapper {
     height: calc(100% - 12px);
+
     .section {
       &-title {
         margin-bottom: 16px;
@@ -39,44 +44,52 @@ $link: #409eff;
         color: #3E4052;
         font-weight: bold;
       }
+
       &-view {
         padding: 16px 8.9%;
         background: #fff;
         border-radius: 4px;
         overflow-y: auto;
+
         .summary-items {
           li {
             margin-bottom: 12px;
+
             hr {
               margin: 10px 0;
             }
+
             p {
               word-break: break-all;
             }
+
             .notes-content {
               background-color: #F8F8FA;
               padding: 10px;
               width: 100%;
               font-size: 1em;
               overflow: hidden;
+
               .notes-content-fold {
                 overflow: hidden;
                 text-overflow: ellipsis;
-                -webkit-line-clamp:3;
-                word-break:break-all;
-                display:-webkit-box;
-                -webkit-box-orient:vertical;
+                -webkit-line-clamp: 3;
+                word-break: break-all;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
                 background-color: transparent;
                 width: 100%;
               }
+
               .notes-content-unfold {
                 overflow: hidden;
                 text-overflow: ellipsis;
-                word-break:break-all;
+                word-break: break-all;
                 background-color: transparent;
                 width: 100%;
               }
             }
+
             .notes-can-fold {
               color: #494ece;
               text-decoration: underline;
@@ -85,29 +98,36 @@ $link: #409eff;
               padding-right: 15px;
             }
           }
+
           .inline-row {
             display: flex;
             flex-direction: row;
+
             .inline-prop {
               min-width: 85px;
             }
           }
+
           .hr-style {
             background-color: #E8E8EF;
             height: 1px;
             border: none;
           }
+
           .prop {
             color: #999BA3;
             size: 1em;
             font-family: 'Lato';
           }
+
           .prop-content {
             font-size: 1.14em;
             color: #6A6C75;
+
             .value {
               padding-right: 12px;
             }
+
             .tip {
               font-size: 12px;
               color: #4159D1;
@@ -115,9 +135,11 @@ $link: #409eff;
               text-decoration: underline;
             }
           }
+
           .prop-dataset {
             max-width: calc(100% - 85px);
             min-width: calc(100% - 85px);
+
             .prop-dataset-item {
               text-overflow: ellipsis;
               white-space: nowrap;
@@ -127,24 +149,29 @@ $link: #409eff;
               margin-bottom: 12px;
             }
           }
+
           .prop-notes {
             max-width: 100%;
             min-width: 100%;
+
             .prop-dataset-item {
               margin-bottom: 0px;
             }
           }
         }
+
         .log-list {
           padding: 24px;
           border-radius: 5px;
           height: 80%;
           overflow: auto;
-          > li {
+
+          >li {
             /*height: 25px;*/
             line-height: 20px;
             font-size: 12px;
             color: #999ba3;
+
             .num {
               display: inline-block;
               min-width: 40px;
@@ -154,24 +181,28 @@ $link: #409eff;
             }
           }
         }
+
         .echart {
           // width: 75vw;
           width: 100%;
           height: 500px;
           background-color: #EBEDF0;
         }
+
         .full-screen-echart {
           width: 100%;
           height: 500px;
           background-color: #EBEDF0;
         }
+
         .tab {
           //max-height: 55vh;
           overflow: auto;
-          overflow-x:hidden;
+          overflow-x: hidden;
         }
       }
     }
+
     .section-summary {
       height: 100%;
 
@@ -188,6 +219,7 @@ $link: #409eff;
         background-color: #F8F9FA;
         border-radius: 2px;
         border: 0px;
+
         &:hover {
           color: #fff;
           background-color: #4159D1;
@@ -195,17 +227,21 @@ $link: #409eff;
       }
     }
   }
+
   .prop-section {
     width: 18.8%;
   }
+
   .echart-section {
     width: calc(100% - 18.8% - 15px);
   }
+
   .tab-bar {
     margin: 0 10px 24px 24px;
     height: 24px;
     background: #F8F9FA;
     border: 1px solid #F8F9FA;
+
     .tab-btn {
       $h: 24px;
       width: 138px;
@@ -217,58 +253,72 @@ $link: #409eff;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+
       .text {
         font-size: 14px;
         font-weight: bold;
         color: $dark-gray;
       }
+
       &:hover {
         .text {
           color: #fff;
         }
+
         background: $primary;
       }
     }
+
     .tab-btn-active {
       .text {
         color: #fff;
       }
+
       background: $primary;
     }
   }
+
   .output-wrapper {
     height: 100%;
     padding: 12px;
     padding-top: 16px;
     background: #fff;
+
     .output-content {
       max-height: 100%;
       min-height: calc(100% - 36px);
     }
+
     .dag-wrapper {
       width: 100%;
       position: relative;
+
       .output-title {
         font-size: 1.14em;
         color: $dark-gray;
       }
+
       .output-desc {
         padding-left: 10px;
         color: $light-gray;
       }
+
       .echart-wrapper {
         height: calc(100% - 32px);
         overflow: hidden;
         margin-top: 16px;
         margin-right: 16px;
-        border: 2px solid #F8F9FA;
+
+        // border: 2px solid #F8F9FA;
         .echarts {
           height: 100%;
         }
+
         .suitable-button {
           position: absolute;
           bottom: 0px;
           left: 0px;
+
           .sutiable-button-item {
             width: 32px;
             height: 32px;
@@ -279,6 +329,7 @@ $link: #409eff;
             background-color: #F8F8FA;
             margin-bottom: 12px;
             color: #BBBBC8;
+
             &:hover {
               background-color: #494ece;
               color: #fff;
@@ -287,38 +338,47 @@ $link: #409eff;
         }
       }
     }
+
     .para-wrapper {
       min-width: 30vh;
       overflow: auto;
       max-width: 30vh;
+
       .el-tree>.el-tree-node {
         font-size: 1em;
-        display:inline-block;
+        display: inline-block;
         min-width: 100%;
+
         .el-tree-node__label {
           font-size: 1em;
           color: #999BA3;
         }
-        .el-tree-node__expand-icon{
+
+        .el-tree-node__expand-icon {
           padding: 0px;
         }
+
         .el-tree-node__content {
           height: 22px;
         }
       }
-      .para-warpper-content{
+
+      .para-warpper-content {
         width: 100%;
         height: calc(100% - 48px);
         position: relative;
       }
+
       .para-title {
         margin-bottom: 18px;
         font-size: 1.14em;
         color: $dark-gray;
       }
+
       .el-tree {
         color: #7f7d8e !important;
       }
+
       .msg {
         max-height: calc(100% - 35px);
         min-height: calc(100% - 35px);
@@ -327,16 +387,19 @@ $link: #409eff;
         overflow: auto;
         padding: 6px;
         padding-left: 12px;
+
         .msg-list {
-          > li {
+          >li {
             margin-bottom: 20px;
+
             .msg-section-list {
-              > li {
+              >li {
                 white-space: nowrap;
               }
             }
           }
         }
+
         .unfold-tree {
           position: absolute;
           top: 0px;
@@ -344,6 +407,7 @@ $link: #409eff;
           color: #BBBBC8;
           text-decoration: underline;
           cursor: pointer;
+
           &:hover {
             color: #494ece;
           }
@@ -351,10 +415,12 @@ $link: #409eff;
       }
     }
   }
+
   .dialog-icons {
     position: absolute;
     right: 15px;
     top: 15px;
+
     .img-wrapper {
       width: 24px;
       height: 24px;
@@ -362,47 +428,56 @@ $link: #409eff;
       cursor: pointer;
     }
   }
+
   .el-dialog {
     overflow: hidden;
     padding-right: 6px;
     height: calc(100% - 70px);
+
     .el-dialog__header {
       padding: 16px 24px 16px;
+
       .el-dialog__title {
         font-size: 1.16em;
         color: #3E4052;
         font-weight: bold;
       }
     }
+
     .el-dialog__body {
       padding: 0;
       height: calc(100% - 60px);
       overflow: auto;
     }
   }
-  .is-fullscreen{
+
+  .is-fullscreen {
     margin-top: 48px;
     height: calc(100% - 50px);
   }
-  .v-modal{
+
+  .v-modal {
     opacity: 1;
     background: #EBEDF0;
     top: 48px;
   }
 }
 
-.dialog-tabs{
+.dialog-tabs {
   margin: 0 18px 24px 24px;
   height: 24px;
   background: #fff;
-  .el-tabs__active-bar{
+
+  .el-tabs__active-bar {
     display: none;
   }
-  .el-tabs__header{
+
+  .el-tabs__header {
     background: #F8F9FA;
     padding: 1px 0;
   }
-  .el-tabs__item{
+
+  .el-tabs__item {
     $h: 22px;
     width: 138px;
     margin-right: 1px;
@@ -417,21 +492,25 @@ $link: #409eff;
     font-weight: bold;
     color: $dark-gray;
     padding: 0px;
+
     &:hover {
       color: #fff;
       background: $primary;
     }
   }
-  .el-tabs__item.is-active{
+
+  .el-tabs__item.is-active {
     color: #fff;
     background: #4159D1;
   }
-  .el-tabs__nav-wrap::after{
+
+  .el-tabs__nav-wrap::after {
     content: none;
     margin-bottom: 0px;
     background-color: #fff;
   }
 }
+
 .download {
   display: flex;
   height: 24px;
@@ -439,11 +518,14 @@ $link: #409eff;
   padding: 0 20px;
   margin-right: 18px;
   background-color: #F8F9FA;
+
   .link {
     color: $primary;
     cursor: pointer;
   }
-  .head, .link {
+
+  .head,
+  .link {
     font-size: 14px;
     padding: 0 10px;
     font-weight: 700;

@@ -6,17 +6,8 @@
     <div v-else-if="!logs.length" class="log-tip">
       <span>no data</span>
     </div>
-    <scroll
-      v-else
-      ref="scroller"
-      :items="logs"
-      :min-item-size="20"
-      emit-scroll
-      class="log-contents"
-      @scroll-top="$emit('scroll-top')"
-      @scroll="onScroll"
-      @hook:mounted="afterScrollMount"
-    >
+    <scroll v-else ref="scroller" :items="logs" :min-item-size="20" emit-scroll class="log-contents"
+      @scroll-top="$emit('scroll-top')" @scroll="onScroll" @hook:mounted="afterScrollMount">
       <div slot-scope="{ item }" :id="item.lineNum" class="flex flex-row">
         <span class="log-lineNum">{{ item.lineNum }}</span>
         <span class="log-content">{{ item.content }}</span>
@@ -106,37 +97,41 @@ export default {
 
 <style lang="scss" scoped>
 .log-content {
-	height: 100%;
-	white-space: pre-wrap;
-	font-family: 'lucon', 'Lucida Console', Monaco, monospace, 'Arial';
+  height: 100%;
+  white-space: pre-wrap;
+  font-family: 'lucon', 'Lucida Console', Monaco, monospace, 'Arial';
 }
+
 .log-contents {
-	height: 100%;
-	overflow-y: auto;
-	overflow-x: hidden;
-	position: absolute;
-	width: 100%;
-	background: #fff;
-	.log-lineNum {
-		font-family: 'lucon', 'Lucida Console', Monaco, monospace, 'Arial';
-		color: #c6c8cc;
-		min-width: 50px;
-		margin-right: 20px;
-		font-size: 12px;
-		text-align: left;
-		line-height: 20px;
-	}
-	.log-content {
-		color: #999ba3;
-		font-size: 12px;
-		text-align: left;
-		text-indent: initial;
-		line-height: 20px;
-	}
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: absolute;
+  width: 100%;
+  background: #fff;
+
+  .log-lineNum {
+    font-family: 'lucon', 'Lucida Console', Monaco, monospace, 'Arial';
+    color: #c6c8cc;
+    min-width: 50px;
+    margin-right: 20px;
+    font-size: 12px;
+    text-align: left;
+    line-height: 20px;
+  }
+
+  .log-content {
+    color: #999ba3;
+    font-size: 12px;
+    text-align: left;
+    text-indent: initial;
+    line-height: 20px;
+  }
 }
+
 .log-tip {
-	width: 100%;
-	text-align: center;
-	color: #999ba3;
+  width: 100%;
+  text-align: center;
+  color: #999ba3;
 }
 </style>

@@ -1,67 +1,41 @@
 <!--
- Author: YangWuLong
- Date: 2023.4
+ Author: ShaoDaYang
+ Date: 2023.11
  log
  -->
 <template>
   <!--  top="70px" -->
-  <el-dialog
-    :title="title"
-    :show-close="false"
-    :visible.sync="visible"
-    :fullscreen="fullscreen"
-    :close-on-click-modal="false"
-    :modal-append-to-body="false"
-    width="80%"
-    top="47px"
-  >
-    <view-switch
-      :fullscreen="fullscreen"
-      @switchFullscreen="switchFullscreen"
-      @switchVisible="switchVisible"
-    />
+  <!-- <el-dialog :title="title" :show-close="false" :visible.sync="visible" :fullscreen="fullscreen"
+    :close-on-click-modal="false" :modal-append-to-body="false" width="80%" top="47px">
+  </el-dialog> -->
+  <el-drawer size="75vh" style="margin-top: 35px;" title="执行结果" :visible="true" direction="rtl" :show-close="false"
+    :modal="false">
+    <!-- <view-switch :fullscreen="fullscreen" @switchFullscreen="switchFullscreen" @switchVisible="switchVisible" /> -->
     <div class="dialog-content">
-      <report-nav
-        :show-refresh="showRefresh"
-        :model-type="modelType"
-        :report-type="reportType"
-        :no-report-data="noReportData"
-        :no-model-data="noModelData"
-        :no-data-output="noDataOutput"
-        class="report"
-        @download="command => $emit('download', command)"
-        @refresh="refreshAll"
-      />
-      <el-tabs v-model="activeName" class="dialog-tabs" @tab-click="changeTabs">
-        <el-tab-pane v-if="modelOutputShow" :label="modelName" name="model">
-          <combination
-            ref="model_output"
-            :c-list="cList"
-            :visiable="visible"
-            @reporter="combinationReporter"
-          />
-        </el-tab-pane>
-        <el-tab-pane v-if="dataOutputShow" :label="ChineseJobOutDetail.dataoutput" name="data">
-          <DataOutput
-            v-if="tabIndex === 1"
-            ref="data_output"
-            :data="dataOutput"
-            @reporter="dataOutputReporter"
-          />
-        </el-tab-pane>
-        <el-tab-pane :label="ChineseJobOutDetail.log" name="log">
-          <log
-            v-if="logInited"
-            :visible="visible"
-            :component-name="componentName"
-            :job-id="jobId"
-            :role="role"
-            :party-id="partyId"
-          />
-        </el-tab-pane>
-      </el-tabs>
+      <!-- <report-nav :show-refresh="showRefresh" :model-type="modelType" :report-type="reportType"
+        :no-report-data="noReportData" :no-model-data="noModelData" :no-data-output="noDataOutput" class="report"
+        @download="command => $emit('download', command)" @refresh="refreshAll" /> -->
+      <!-- <el-tabs v-model="activeName" class="dialog-tabs" @tab-click="changeTabs"> -->
+      <!-- <el-tab-pane v-if="modelOutputShow" :label="modelName" name="model"> -->
+      <h4 v-if="cList.length !== 0">{{ modelName }}</h4>
+      <combination ref="model_output" v-if="cList.length !== 0" :c-list="cList" :visiable="visible"
+        @reporter="combinationReporter" />
+      <!-- </el-tab-pane> -->
+      <!-- <el-tab-pane v-if="dataOutputShow" :label="ChineseJobOutDetail.dataoutput" name="data"> -->
+
+      <h4 v-if="dataOutput.length !== 0">{{ ChineseJobOutDetail.dataoutput }}</h4>
+      <DataOutput ref="data_output" v-if="dataOutput.length !== 0" :data="dataOutput" @reporter="dataOutputReporter" />
+
+      <div v-if="cList.length === 0 && dataOutput.length === 0" class="template_nodata">No Data</div>
+      <!-- </el-tab-pane> -->
+      <!-- <el-tab-pane :label="ChineseJobOutDetail.log" name="log"> -->
+      <!-- <log v-if="logInited" :visible="visible" :component-name="componentName" :job-id="jobId" :role="role"
+            :party-id="partyId" /> -->
+
+      <!-- </el-tab-pane> -->
+      <!-- </el-tabs> -->
     </div>
-  </el-dialog>
+  </el-drawer>
 </template>
 
 <script>
@@ -139,10 +113,10 @@ export default {
   data() {
     return {
       fullscreen: false,
-      activeName: "model",
+      activeName: 'model',
       transformFn: null,
       cList: [],
-      tabIndex: 0,
+      tabIndex: 1,
       logInited: false,
       dataOutput: [],
       noReportData: false,
@@ -281,7 +255,7 @@ export default {
     },
     fullscreen() {
       this.$refs.model_output.resize();
-    }
+    },
   },
   created() {
     this.ChineseJobOutDetail = chinese.JobOutput.JobOutDetail;
@@ -494,24 +468,35 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import "../../../styles/component_custom.scss";
+
 .dialog-content {
   position: relative;
   height: 100%;
+  padding: 5px;
+  z-index: 2200;
+
   .report {
     position: absolute;
     top: 0;
     right: 0;
     z-index: 1;
   }
+
+  /deep/ .el-drawer__wrapper {
+    z-index: none;
+  }
+
   .dialog-tabs {
     margin: 0px;
     padding: 0 10px 10px 24px;
     height: 100%;
     background: #fff;
+
     .el-tabs__content {
       height: calc(100% - 40px);
+
       .el-tab-pane {
         height: 100%;
         width: 100%;

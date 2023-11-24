@@ -109,7 +109,7 @@ const fn = (response) => {
     }, {
       type: 'text',
       props: {
-        content: 'storage engine: ' + response.reader_name.meta.storage_engine,
+        // content: 'storage engine: ' + response.reader_name.meta.storage_engine,
         className: 'small-form-text'
       }
     }])

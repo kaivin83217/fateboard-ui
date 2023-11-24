@@ -1,14 +1,20 @@
 <!--
- Author: YangWuLong
- Date: 2023.4
+ Author: ShaoDaYang
+ Date: 2023.11
  content:拓扑图、算子、作业输出页面
  -->
 <template>
   <div class="app-container details-container bg-dark" @click="notePopover = false">
     <!-- top 去掉 -->
+    <div class="header">
+      <span>作业ID: {{ jobId }}</span>
+      <span>参与方ID: {{ partyId }}</span>
+      <span>创建时间: {{ jobInfo.startTime }}</span>
+      <span>运行耗时: {{ jobInfo.duration }}</span>
+    </div>
     <!-- <breadcrumb-ext :breads="breads" /> -->
-    <div class="flex flex-row space-between app-content" v-show="!outputVisible">
-      <section class="section-wrapper prop-section">
+    <div class="flex flex-row space-between app-content">
+      <!-- <section class="section-wrapper prop-section">
         <div v-loading="summaryLoading" class="section-view job-summary section-summary">
           <h3 class="section-title">{{ ChineseJobdeatils.JobSummary }}</h3>
           <ul class="summary-items">
@@ -77,7 +83,6 @@
                                 line-height: 18px;">
                           {{ ChineseJobdeatils.party_ID }}
                         </p>
-                        <!-- <p v-for="(dataset,index) in item.datasetList" :key="index">{{ dataset.name }}</p> -->
                       </el-col>
                       <el-col :span="12" :offset="4">
                         <p style="margin-bottom: 8px;
@@ -87,7 +92,6 @@
                                 line-height: 18px;">
                           {{ ChineseJobdeatils.dataset }}
                         </p>
-                        <!-- <p v-for="(dataset,index) in item.datasetList" :key="index">{{ dataset.dataset }}</p> -->
                       </el-col>
                     </el-row>
                     <el-row v-for="(dataset, index) in item.datasetList" :key="index">
@@ -144,42 +148,64 @@
             {{ ChineseJobdeatils.dashboard }}
           </button>
         </div>
-      </section>
+      </section> -->
 
       <section class="section-wrapper echart-section" style="  cursor: pointer;">
         <div class="output-wrapper flex flex-col">
-          <h3 class="section-title">{{ ChineseTopologicalDiagram.OutputsFromJob }}</h3>
+          <!-- <h3 class="section-title">{{ ChineseTopologicalDiagram.OutputsFromJob }}</h3> -->
           <!--DAG-->
           <div class="flex flex-row output-content">
-            <div class="dag-wrapper overflow-auto">
-              <div class="flex flex-row flex-center justift-center">
+            <div class="dag-wrapper" style="z-index: 2101;width: 80%;">
+              <!-- <div class="flex flex-row flex-center justift-center">
                 <h4 class="output-title">{{ ChineseTopologicalDiagram.MainGraph }}</h4>
                 <p class="output-desc">点击查看详情</p>
-              </div>
+              </div> -->
               <!--<div v-if="DAGData" :style="{'min-height':DAGData.component_list.length * 120+'px'}" class="echart-wrapper">-->
               <div v-if="DAGData" class="echart-wrapper">
                 <dag ref="dagForJobFlow" :dag-info="DAGData" @choose="getDagInstance" @retry="jobRetry" />
               </div>
             </div>
-
-            <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between">
-              <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
-                <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4>
-                <div v-loading="msgLoading" class="msg bg-dark" style="display:flex;">
-                  <el-tree v-if="treeRefresh" ref="foldParameterTree" :data="paramList" :empty-text="''"
-                    :default-expand-all="treeUnfoldAll" :props="defaultPropsForTree" class="bg-dark" />
-                  <div v-if="paramList && paramList.length > 0" class="unfold-tree" @click.stop="unfoldAll">
-                    {{ treeUnfoldAll ? ChineseJobOutput.foldall : ChineseJobOutput.unfoldall }}
-                  </div>
-                </div>
-              </div>
-              <el-button :disabled="!componentName" type="primary" round
-                style="height: 32px;line-height: 0;font-size: 14px;border-radius: 2px;width:100%;" @click="visualization">
-                {{ ChineseJobOutput.viewtheoutputs }}
-              </el-button>
-            </div>
+            <!-- <el-button :disabled="!componentName" type="primary" round
+              style="height: 32px;line-height: 0;font-size: 14px;border-radius: 2px;width:100%;" @click="visualization">
+              {{ ChineseJobOutput.viewtheoutputs }}
+            </el-button> -->
           </div>
         </div>
+        <el-drawer size="30vh" style="width: 31vh;margin-top: 35px;" :withHeader="false" :visible="true" direction="ltr"
+          :show-close="false" :modal="false">
+
+          <div class="job-list">
+            <div class="title">
+              <h3>Job列表</h3>
+            </div>
+            <div class="job-content" v-for="item in jobList" :key="item.fJobId">
+              <div class="timer"
+                :class="{ 'el-icon-success': item.fStatus !== 'failed', 'el-icon-error': item.fStatus === 'failed' }">
+                {{ item.createdTime }}
+              </div>
+              <div style="display: flex;justify-content: space-between;">
+                <div class="jobId">
+                  ID: {{ item.fJobId }}
+                </div>
+                <div class="count">
+                  耗时:{{ formatSecondsAll(item.fEndTime - item.fStartTime) }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between" style="height: 80%;width: 100%;">
+            <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
+              <!-- <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4> -->
+              <div v-loading="msgLoading" class="msg " style="display:flex;">
+                <el-tree v-if="treeRefresh" ref="foldParameterTree" :data="paramList" :empty-text="''"
+                  :default-expand-all="true" :props="defaultPropsForTree" />
+                <!-- <div v-if="paramList && paramList.length > 0" class="unfold-tree" @click.stop="unfoldAll">
+                    {{ treeUnfoldAll ? ChineseJobOutput.foldall : ChineseJobOutput.unfoldall }}
+                  </div> -->
+              </div>
+            </div>
+          </div>
+        </el-drawer>
       </section>
     </div>
     <output-dialog ref="outputDialog" :title="outputTitle" :visible="outputVisible" :model-type="modelOutputType"
@@ -194,6 +220,11 @@
 
     <canvas v-show="false" id="historyForDetail" width="1" height="1" style="width:1px;height:1px" />
     <confirm ref="confirm" class="confirm-dialog" />
+    <div class="log-box">
+      <i class="el-icon-d-arrow-left"
+        style="position: absolute;right: 20px;top: 12px;transform: rotate(90deg);cursor: pointer;" @click="openLog"></i>
+      <logs :ids="ids" />
+    </div>
   </div>
 </template>
 
@@ -225,6 +256,7 @@ import {
   retryJob,
   jobDownload
 } from "@/api/job";
+import { getProjectJobList } from '../../api/dept.api'
 import IconHoverAndActive from "@/components/IconHoverAndActive";
 import graphChartHandler from "@/utils/vendor/graphChartHandler";
 import graphOptions from "@/utils/chart-options/graph";
@@ -240,6 +272,7 @@ import DownloadData from "./download/data";
 import { mapGetters, mapActions, mapState } from "vuex";
 import Confirm from "@/views/job-dashboard/board/Confirm";
 import chinese from "@/chinese/Jobdetails.json";
+import Logs from '../job-dashboard/log/Logs.vue'
 export default {
   name: "JobDetails",
   components: {
@@ -251,6 +284,7 @@ export default {
     DownloadReport,
     DownloadData,
     Confirm,
+    Logs,
     Notes: () => import("./notes/index")
   },
   data() {
@@ -259,6 +293,7 @@ export default {
       role: this.$route.query.role,
       partyId: this.$route.query.party_id,
       jobFrom: this.$route.query.from,
+      projectId: this.$route.query.projectId,
       summaryLoading: true,
       msgLoading: false,
       paramList: [],
@@ -274,7 +309,8 @@ export default {
       outputGraphOptions: graphOptions,
       paraLoading: false,
       DAGData: null,
-      outputVisible: false,
+      // outputVisible: false,
+      outputVisible: true,
       modelOutputType: "",
       outputTitle: "",
       currentTab: "model",
@@ -300,7 +336,9 @@ export default {
       variableMap: [],
       ChineseJobdeatils: {},
       ChineseTopologicalDiagram: {},
-      ChineseJobOutput: {}
+      ChineseJobOutput: {},
+      isLogShow: false,
+      jobList: []
     };
   },
   computed: {
@@ -362,7 +400,14 @@ export default {
       } else {
         return final.slice(0, 3);
       }
-    }
+    },
+    ids() {
+      return {
+        jobId: this.jobId,
+        role: this.role,
+        partyId: this.partyId
+      };
+    },
   },
   watch: {
     job: {
@@ -399,12 +444,14 @@ export default {
     this.closeWebsocket();
     clearInterval(this.timer);
   },
-  beforeMount() {
+  async beforeMount() {
     this.breads = [
       // { type: 'content', val: 'Job Overview', click: this.toHistory },
       { type: "content", val: "Dashboard", click: this.toDashboard },
       { type: "content", val: "Job detail" }
     ];
+    const data = await getProjectJobList(this.projectId, 1, 999)
+    this.jobList = data.records
   },
   methods: {
     ...mapActions("job", ["cleanJob", "updateJob"]),
@@ -707,6 +754,10 @@ export default {
           let data;
           try {
             data = JSON.parse(event.data);
+            const name = data.dependency_data.component_list[0].component_name
+            this.getParams(name)
+            this.componentName = name
+            this.modelOutputType = data.dependency_data.component_module[name]
           } catch (error) {
             this.ws.close();
             data = null;
@@ -918,13 +969,55 @@ export default {
           type
         });
       }
+    },
+    openLog() {
+      const logBox = document.querySelector('.log-box')
+      const icon = document.querySelector('.el-icon-d-arrow-left')
+      if (this.isLogShow) {
+        logBox.style.top = '97%'
+        logBox.style.height = '37px'
+        icon.style.transform = 'rotate(-90deg)'
+        this.isLogShow = false
+      } else {
+        logBox.style.top = '30%'
+        logBox.style.height = '70vh'
+        icon.style.transform = 'rotate(-90deg)'
+        this.isLogShow = true
+      }
+    },
+    pad(val, maxLength = 2, fillString = '0') {
+      return `${val}`.padStart(maxLength, fillString);
+    },
+    formatSecondsAll(seconds, milliSecond = true) {
+      if (isNaN(seconds)) {
+        return '--:--:--';
+      }
+      const ss = milliSecond ? (seconds /= 1000) : seconds;
+      const h = Math.floor(ss / 60 / 60);
+      const m = Math.floor((ss / 60) % 60);
+      const s = Math.floor(ss % 60);
+      return `${this.pad(h)}:${this.pad(m)}:${this.pad(s)}`;
     }
   }
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import "../../styles/details";
+
+.header {
+  height: 35px;
+  line-height: 35px;
+  padding-left: 20px;
+
+  span {
+    margin: 0 5px;
+  }
+}
+
+.app-container {
+  width: 100%;
+}
 
 .confirm-dialog {
   .el-dialog {
@@ -948,5 +1041,78 @@ export default {
 .disable-color {
   color: #c6c8cc;
   cursor: default;
+}
+
+
+.job-list {
+  border: 1px solid #ccc;
+  height: 20%;
+  overflow: auto;
+
+
+  .title {
+    padding: 5px;
+  }
+
+  .job-content {
+    padding: 10px;
+
+    &:hover {
+      background-color: rgb(245, 245, 245);
+    }
+
+    .timer {
+      font-weight: 700;
+    }
+
+    .jobId,
+    .count {
+      padding-top: 10px;
+      color: #ccc;
+    }
+  }
+}
+
+.section-wrapper {
+  /deep/ .el-drawer__wrapper {
+    z-index: 2200 !important;
+  }
+}
+
+/deep/ .el-drawer__header {
+  font-weight: 700;
+  color: #000;
+}
+
+/deep/ .el-icon-success:before {
+  // display: inline-block;
+  // width: 16px;
+  // height: 16px;
+  font-size: 16px;
+  color: rgb(35, 182, 95);
+}
+
+/deep/ .el-icon-error:before {
+  font-size: 16px;
+  color: rgb(252, 116, 117);
+}
+
+.log-box {
+  position: absolute;
+  top: 97%;
+  left: 0;
+  width: 100%;
+  height: 37px;
+  z-index: 2300;
+  overflow: hidden;
+  transition: all 0.5s;
+}
+
+.template_nodata {
+  width: 100%;
+  min-height: 200px;
+  font-size: 48px;
+  color: #ccc;
+  font-weight: bold;
 }
 </style>

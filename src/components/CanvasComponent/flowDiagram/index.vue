@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <canvas :id="canvasId" />
-    <div v-if="operationList" class="buttonList">
+    <!-- <div v-if="operationList" class="buttonList">
       <div class="opera_btn" @click="suitableWhole">
         <i class="el-icon-full-screen" />
       </div>
@@ -11,7 +11,7 @@
       <div class="opera_btn" @click="small">
         <i class="el-icon-minus" />
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -42,7 +42,7 @@ export default {
   props: {
     dagInfo: {
       type: Object,
-      default: () => {}
+      default: () => { }
     },
     purePic: {
       type: Boolean,
@@ -215,7 +215,7 @@ export default {
             ]
           }
           // eslint-disable-next-line
-				  }
+        }
       that.canvas = new Layer.CanvasUtil(canvasDom, diagramOperation, can => {
         that.getInstance(can, images)
         that.component.drawing()
@@ -289,13 +289,13 @@ export default {
             ? this.dagCheck[item].time
             : this.images.get(
               (!this.dagCheck[item].disable ? 'DISABLE_' : '') +
-									this.dagCheck[item].status.toUpperCase()
+              this.dagCheck[item].status.toUpperCase()
               // eslint-disable-next-line
-						  )
+            )
           this.component.emit(
             'to' +
-							(this.dagCheck[item].status.charAt(0).toUpperCase() +
-								this.dagCheck[item].status.slice(1)),
+            (this.dagCheck[item].status.charAt(0).toUpperCase() +
+              this.dagCheck[item].status.slice(1)),
             item,
             props
           )
@@ -308,7 +308,7 @@ export default {
         const val = this.dagInfo.component_list[this.choosed.dataIndex]
         if (
           val.component_name === this.choosed.name &&
-					val.status !== this.choosed.status
+          val.status !== this.choosed.status
         ) {
           this.choosed.status = val.status
           this.$emit('choose', this.choosed)
@@ -324,7 +324,7 @@ export default {
       const _that = this
       return new Promise((resolve, reject) => {
         const img = new Image()
-        img.onload = function() {
+        img.onload = function () {
           _that.images.set(name, img)
           resolve()
         }
@@ -365,33 +365,37 @@ export default {
 
 <style scoped lang="scss">
 .container {
-	width: 100%;
-	height: 100%;
-	position: relative;
+  width: 100%;
+  height: 100%;
+  position: relative;
 }
+
 .buttonList {
-	position: absolute;
-	bottom: 10px;
-	left: 10px;
-	display: flex;
-	flex-direction: column;
-	.opera_btn {
-		width: 32px;
-		height: 32px;
-		border-radius: 4px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background-color: #f8f8fa;
-		margin-bottom: 12px;
-		color: #bbbbc8;
-		&:hover {
-			background-color: #494ece;
-			color: #fff;
-		}
-		&:last-child {
-			margin-bottom: 0px;
-		}
-	}
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+
+  .opera_btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f8fa;
+    margin-bottom: 12px;
+    color: #bbbbc8;
+
+    &:hover {
+      background-color: #494ece;
+      color: #fff;
+    }
+
+    &:last-child {
+      margin-bottom: 0px;
+    }
+  }
 }
 </style>
