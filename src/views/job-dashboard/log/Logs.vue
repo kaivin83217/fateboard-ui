@@ -4,9 +4,9 @@
  算法日志 调度日志
  -->
 <template>
-  <div :class="{ 'log-expanded': expandAll }" class="log-wrapper">
+  <div :class="{ 'log-expanded': expandAll }" class="log-wrapper" style="background-color: #f5f5f5;height: 100%;">
     <!-- main tab -->
-    <div class="flex flex-row flex-center flex-start" style="background-color: #f5f5f5;height: 34px;">
+    <!-- <div class="flex flex-row flex-center flex-start" style="background-color: #f5f5f5;height: 34px;">
       <div class="log-type flex flex-row" style="">
         <span v-for="(value, key) in mainTabs" :key="key" :class="{ 'type-name-active': currentMainTab === key }"
           class="type-name" style="margin-right: 10px;" @click="changeMainTab(key)">
@@ -18,7 +18,7 @@
       </el-select>
     </div>
 
-    <!-- sub tab -->
+    sub tab
     <section class="log-section flex flex-col">
       <div class="flex flex-row flex-start" style="background-color: #fafafc;">
         <div v-for="(item, key) in mainTabs[currentMainTab].tabs" :key="key"
@@ -34,7 +34,33 @@
         <log v-for="type in LOG_TYPES" v-show="currentLogType === type" :key="type"
           :logs="logs[type + '_' + currentInstanceId]" @scroll-top="handleScrollTop(type)" />
       </div>
-    </section>
+    </section> -->
+
+    <el-dropdown trigger="click" style="z-index: 2300;" placement="bottom" @command="(data) => changeSubTab(data)">
+      <span class="el-dropdown-link" style="display: inline-block; height: 35px;line-height: 35px;">
+        算法日志<i class="el-icon-arrow-down el-icon--right"></i>
+      </span>
+      <el-dropdown-menu slot="dropdown" @click="changeSubTab(key)">
+        <el-dropdown-item v-for="(item, key) in mainTabs[currentMainTab].tabs" :key="key"
+          :class="{ 'tip-choose-active': currentLogType === key }" style="z-index: 2300;"
+          :command="{ key, name: '算法日志' }">{{ item }}{{ counts[key] > 0 ? counts[key] : '' }}</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+
+    <el-dropdown trigger="click" @command="(data) => changeSubTab(data)">
+      <span class="el-dropdown-link" style="display: inline-block; height: 35px; line-height: 35px;">
+        调度日志<i class="el-icon-arrow-down el-icon--right"></i>
+      </span>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item v-for="(item, key) in mainTabs['调度日志'].tabs" :key="key"
+          :class="{ 'tip-choose-active': currentLogType === key }" style="z-index: 2300;"
+          :command="{ key, name: '调度日志' }">{{ item }}{{ counts[key] > 0 ? counts[key] : '' }}</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+    <div class="log-containers">
+      <log v-for="type in LOG_TYPES" v-show="currentLogType === type" :key="type"
+        :logs="logs[type + '_' + currentInstanceId]" @scroll-top="handleScrollTop(type)" />
+    </div>
   </div>
 </template>
 
@@ -210,12 +236,15 @@ export default {
       this.currentMainTab = tab;
       this.shouldInitLogByType(this.currentLogType);
     },
-    changeSubTab(tab) {
-      if (this.currentLogType === tab) {
+    changeSubTab({ key, name }) {
+      if (this.currentLogType === key) {
         return;
       }
-      this.mainTabs[this.currentMainTab].current = tab;
-      this.shouldInitLogByType(tab);
+      this.currentMainTab = name
+      this.mainTabs[name].current = key;
+
+      this.shouldInitLogByType(key);
+
     },
     shouldInitLogByType(type) {
       return (

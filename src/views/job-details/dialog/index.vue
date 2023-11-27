@@ -8,8 +8,8 @@
   <!-- <el-dialog :title="title" :show-close="false" :visible.sync="visible" :fullscreen="fullscreen"
     :close-on-click-modal="false" :modal-append-to-body="false" width="80%" top="47px">
   </el-dialog> -->
-  <el-drawer size="75vh" style="margin-top: 35px;" title="执行结果" :visible="true" direction="rtl" :show-close="false"
-    :modal="false">
+  <el-drawer size="80vh" style="margin-top: 35px;margin-bottom: 8%;" title="执行结果" :visible="true" direction="rtl"
+    :show-close="false" :modal="false">
     <!-- <view-switch :fullscreen="fullscreen" @switchFullscreen="switchFullscreen" @switchVisible="switchVisible" /> -->
     <div class="dialog-content">
       <!-- <report-nav :show-refresh="showRefresh" :model-type="modelType" :report-type="reportType"
@@ -279,6 +279,7 @@ export default {
       if (this.activeName === "model") {
         this.refresh();
       } else if (this.activeName === "data") {
+        this.dataOutput = []
         this.getDataOutputData();
       }
     },
@@ -396,6 +397,7 @@ export default {
       this.showRefresh = true;
       switch (+tab.index) {
         case 1:
+          this.dataOutput = []
           this.getDataOutputData();
           this.showRefresh = false;
           break;
@@ -462,6 +464,7 @@ export default {
       return this.$refs["model_output"].handleFilterLogic(filters);
     },
     dataDataOutputCheck() {
+      this.dataOutput = []
       this.getDataOutputData();
     }
   }

@@ -34,7 +34,7 @@ export default {
   props: {
     data: {
       type: Object | Array,
-      default: () => {}
+      default: () => { }
     }
   },
   data() {
@@ -50,8 +50,11 @@ export default {
         this.handleOptions()
         this.$forceUpdate()
       }
-    }
+    },
   },
+  beforeDestroy() {
+  }
+  ,
   mounted() {
     if (Object.keys(this.data).length > 0) {
       this.showNoData = false
@@ -71,13 +74,13 @@ export default {
           const header = []
           const body = []
           this.data.meta.header[i] &&
-						this.data.meta.header[i].forEach((item, index) => {
-						  header.push({
-						    prop: item.replace('.', '') + index,
-						    label: item,
-						    showOverflowTooltip: true
-						  })
-						})
+            this.data.meta.header[i].forEach((item, index) => {
+              header.push({
+                prop: item.replace('.', '') + index,
+                label: item,
+                showOverflowTooltip: true
+              })
+            })
           this.data.data[i].forEach(oldRow => {
             const newRow = {}
             header.forEach((item, index) => {
@@ -86,7 +89,7 @@ export default {
                 value = JSON.stringify(value)
               }
               newRow[item.prop] =
-								value !== null ? value && value.toString() : '-'
+                value !== null ? value && value.toString() : '-'
             })
             body.push(newRow)
           })
@@ -116,7 +119,7 @@ export default {
       if (Object.keys(commonHeader).length > 0) {
         if (
           Object.keys(tableBody).length > 0 &&
-					this.data.meta.header.length > 1
+          this.data.meta.header.length > 1
         ) {
           group.push({
             type: 'form',
@@ -216,17 +219,19 @@ export default {
 
 <style lang="scss" scoped>
 @import '../../../../styles/position';
+
 .combination__container {
-	width: 100%;
-	height: 100%;
-	position: relative;
+  width: 100%;
+  height: 100%;
+  position: relative;
 }
+
 .template_nodata {
-	@include flex(column, center, center);
-	width: 100%;
-	min-height: 200px;
-	font-size: 1.45em;
-	font-weight: bold;
+  @include flex(column, center, center);
+  width: 100%;
+  min-height: 200px;
+  font-size: 1.45em;
+  font-weight: bold;
 }
 </style>
 

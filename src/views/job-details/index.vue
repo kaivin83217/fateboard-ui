@@ -7,8 +7,11 @@
   <div class="app-container details-container bg-dark" @click="notePopover = false">
     <!-- top 去掉 -->
     <div class="header">
+      <span>项目名称：{{ projectInfo.projectName }}</span>
       <span>作业ID: {{ jobId }}</span>
-      <span>参与方ID: {{ partyId }}</span>
+      <span>业务方：{{ projectInfo.projectJson.job_runtime_conf.role.guest[0] }}</span>
+      <span>数据方:{{ JSON.stringify(projectInfo.projectJson.job_runtime_conf.role.host).replace('[', '').replace(']', '')
+      }}</span>
       <span>创建时间: {{ jobInfo.startTime }}</span>
       <span>运行耗时: {{ jobInfo.duration }}</span>
     </div>
@@ -171,8 +174,8 @@
             </el-button> -->
           </div>
         </div>
-        <el-drawer size="30vh" style="width: 31vh;margin-top: 35px;" :withHeader="false" :visible="true" direction="ltr"
-          :show-close="false" :modal="false">
+        <el-drawer size="30vh" style="width: 31vh;margin-top: 35px;margin-bottom: 8%;" :withHeader="false" :visible="true"
+          direction="ltr" :show-close="false" :modal="false">
 
           <div class="job-list">
             <div class="title">
@@ -193,7 +196,8 @@
               </div>
             </div>
           </div>
-          <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between" style="height: 80%;width: 100%;">
+          <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between"
+            style="height: 80%;width: 100%;overflow: auto;">
             <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
               <!-- <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4> -->
               <div v-loading="msgLoading" class="msg " style="display:flex;">
@@ -256,7 +260,7 @@ import {
   retryJob,
   jobDownload
 } from "@/api/job";
-import { getProjectJobList } from '../../api/dept.api'
+import { getProjectJobList, getProjectList } from '../../api/dept.api'
 import IconHoverAndActive from "@/components/IconHoverAndActive";
 import graphChartHandler from "@/utils/vendor/graphChartHandler";
 import graphOptions from "@/utils/chart-options/graph";
@@ -338,7 +342,8 @@ export default {
       ChineseTopologicalDiagram: {},
       ChineseJobOutput: {},
       isLogShow: false,
-      jobList: []
+      jobList: [],
+      projectInfo: {}
     };
   },
   computed: {
@@ -452,6 +457,9 @@ export default {
     ];
     const data = await getProjectJobList(this.projectId, 1, 999)
     this.jobList = data.records
+    const { records } = await getProjectList({})
+    this.projectInfo = records.find(item => item.id === this.projectId)
+    console.log(this.projectInfo, 'cord');
   },
   methods: {
     ...mapActions("job", ["cleanJob", "updateJob"]),
@@ -974,9 +982,9 @@ export default {
       const logBox = document.querySelector('.log-box')
       const icon = document.querySelector('.el-icon-d-arrow-left')
       if (this.isLogShow) {
-        logBox.style.top = '97%'
-        logBox.style.height = '37px'
-        icon.style.transform = 'rotate(-90deg)'
+        logBox.style.top = '85%'
+        logBox.style.height = '15%'
+        icon.style.transform = 'rotate(90deg)'
         this.isLogShow = false
       } else {
         logBox.style.top = '30%'
@@ -1008,7 +1016,7 @@ export default {
 .header {
   height: 35px;
   line-height: 35px;
-  padding-left: 20px;
+  padding-left: 150px;
 
   span {
     margin: 0 5px;
@@ -1099,10 +1107,10 @@ export default {
 
 .log-box {
   position: absolute;
-  top: 97%;
+  top: 85%;
   left: 0;
   width: 100%;
-  height: 37px;
+  height: 15%;
   z-index: 2300;
   overflow: hidden;
   transition: all 0.5s;
