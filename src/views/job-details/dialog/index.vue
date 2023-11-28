@@ -24,7 +24,7 @@
       <!-- <el-tab-pane v-if="dataOutputShow" :label="ChineseJobOutDetail.dataoutput" name="data"> -->
 
       <h4 v-if="dataOutput.length !== 0">{{ ChineseJobOutDetail.dataoutput }}</h4>
-      <DataOutput ref="data_output" v-if="dataOutput.length !== 0" :data="dataOutput" @reporter="dataOutputReporter" />
+      <DataOutput ref="data_output" v-show="dataOutput.length !== 0" :data="dataOutput" @reporter="dataOutputReporter" />
 
       <div v-if="cList.length === 0 && dataOutput.length === 0" class="template_nodata">No Data</div>
       <!-- </el-tab-pane> -->
@@ -273,7 +273,7 @@ export default {
       this.dataDataOutputCheck();
       this.getResults(param);
       this.transformFn = getTransformFn(this.modelType);
-      this.dataOutput = [];
+      // this.dataOutput = [];
     },
     refreshAll() {
       if (this.activeName === "model") {
@@ -465,6 +465,7 @@ export default {
     },
     dataDataOutputCheck() {
       this.dataOutput = []
+      this.dataOutputResponse = null
       this.getDataOutputData();
     }
   }

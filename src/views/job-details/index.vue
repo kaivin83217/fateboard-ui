@@ -7,10 +7,12 @@
   <div class="app-container details-container bg-dark" @click="notePopover = false">
     <!-- top 去掉 -->
     <div class="header">
-      <span>项目名称：{{ projectInfo.projectName }}</span>
+      <span>项目名称：{{ projectInfo && projectInfo.projectName }}</span>
       <span>作业ID: {{ jobId }}</span>
-      <span>业务方：{{ projectInfo.projectJson.job_runtime_conf.role.guest[0] }}</span>
-      <span>数据方:{{ JSON.stringify(projectInfo.projectJson.job_runtime_conf.role.host).replace('[', '').replace(']', '')
+      <span>业务方：{{ projectInfo && projectInfo.projectJson && projectInfo.projectJson.job_runtime_conf.role.guest[0]
+      }}</span>
+      <span>数据方:{{ projectInfo && projectInfo.projectJson &&
+        JSON.stringify(projectInfo.projectJson.job_runtime_conf.role.host).replace('[', '').replace(']', '')
       }}</span>
       <span>创建时间: {{ jobInfo.startTime }}</span>
       <span>运行耗时: {{ jobInfo.duration }}</span>
@@ -197,7 +199,7 @@
             </div>
           </div>
           <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between"
-            style="height: 80%;width: 100%;overflow: auto;">
+            style="height: 70%;width: 100%;overflow: auto;">
             <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
               <!-- <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4> -->
               <div v-loading="msgLoading" class="msg " style="display:flex;">
@@ -424,7 +426,7 @@ export default {
       immediate: true
     }
   },
-  created() {
+  async created() {
     console.log(chinese.Jobdeatils);
     this.ChineseJobdeatils = chinese.Jobdeatils;
     this.ChineseTopologicalDiagram = chinese.TopologicalDiagram;
@@ -437,6 +439,10 @@ export default {
     } else {
       this.summaryLoading = false;
     }
+    const data = await getProjectJobList(this.projectId, 1, 999)
+    this.jobList = data.records
+    const { records } = await getProjectList({})
+    this.projectInfo = records.find(item => item.id === this.projectId)
   },
   mounted() { },
   updated() {
@@ -449,17 +455,12 @@ export default {
     this.closeWebsocket();
     clearInterval(this.timer);
   },
-  async beforeMount() {
+  beforeMount() {
     this.breads = [
       // { type: 'content', val: 'Job Overview', click: this.toHistory },
       { type: "content", val: "Dashboard", click: this.toDashboard },
       { type: "content", val: "Job detail" }
     ];
-    const data = await getProjectJobList(this.projectId, 1, 999)
-    this.jobList = data.records
-    const { records } = await getProjectList({})
-    this.projectInfo = records.find(item => item.id === this.projectId)
-    console.log(this.projectInfo, 'cord');
   },
   methods: {
     ...mapActions("job", ["cleanJob", "updateJob"]),
@@ -1054,7 +1055,7 @@ export default {
 
 .job-list {
   border: 1px solid #ccc;
-  height: 20%;
+  height: 30%;
   overflow: auto;
 
 

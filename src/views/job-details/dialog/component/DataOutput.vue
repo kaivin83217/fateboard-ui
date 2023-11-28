@@ -45,11 +45,12 @@ export default {
   },
   watch: {
     data: {
-      handler() {
+      handler(newVal) {
         this.showNoData = false
         this.handleOptions()
         this.$forceUpdate()
-      }
+      },
+      deep: true
     },
   },
   beforeDestroy() {
