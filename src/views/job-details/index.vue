@@ -9,11 +9,11 @@
     <div class="header">
       <span>项目名称：{{ projectInfo && projectInfo.projectName }}</span>
       <span>作业ID: {{ jobId }}</span>
-      <span>业务方：{{ projectInfo && projectInfo.projectJson && projectInfo.projectJson.job_runtime_conf.role.guest[0]
+    <!--  <span>业务方：{{ projectInfo && projectInfo.projectJson && projectInfo.projectJson.job_runtime_conf.role.guest[0]
       }}</span>
       <span>数据方:{{ projectInfo && projectInfo.projectJson &&
         JSON.stringify(projectInfo.projectJson.job_runtime_conf.role.host).replace('[', '').replace(']', '')
-      }}</span>
+      }}</span>-->
       <span>创建时间: {{ jobInfo.startTime }}</span>
       <span>运行耗时: {{ jobInfo.duration }}</span>
     </div>
