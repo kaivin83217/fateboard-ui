@@ -32,7 +32,7 @@ import store from '../store'
 // console.log(window.location.origin)
 const service = axios.create({
   // baseURL: process.env.BASE_API || window.location.origin,
-  baseURL: '/fate-api/api',
+  baseURL: '/manager-api/api',
   withCredentials: process.env.CORS,
   timeout: 20000 // request timeout
 })
