@@ -36,6 +36,11 @@ module.exports = {
         // target: 'http://192.168.50.122:7072',
         target: 'http://1.org.manager-api.test.pcp.convcloud.cn:18082',
         changeOrigin: true
+      },
+      '/innovate-api/api': {
+        // target: 'http://192.168.50.122:7060',
+        target: 'http://1.org.innovate-api.test.pcp.convcloud.cn:18082',
+        changeOrigin: true
       }
     },
 

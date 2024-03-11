@@ -66,7 +66,7 @@
  */
 import Hint from './hint'
 import { mapActions } from 'vuex'
-import { getBoardInfo } from '../../api/dept.api'
+import { getBoardInfo } from '../../api/innovate.api'
 function checkedLoginState(that) {
   const user = localStorage.getItem('CurrentUser') // 用户信息
   if (user) {
