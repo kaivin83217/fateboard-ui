@@ -441,7 +441,10 @@ export default {
     }
     const data = await getProjectJobList(this.projectId, 1, 999)
     this.jobList = data.records
-    const { records } = await getProjectList({})
+    const { records } = await getProjectList({"pageRequest": {
+                "pageNumber": 1,
+                "pageSize": 999
+            }})
     this.projectInfo = records.find(item => item.id === this.projectId)
   },
   mounted() { },

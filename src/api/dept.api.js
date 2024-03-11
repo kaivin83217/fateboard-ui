@@ -15,9 +15,17 @@ export function getBoardInfo() {
 */
 export function getProjectJobList(projectId, currentPage = 1, size = 10) {
     return deptRequest({
-        url: `/project/status/${projectId}`,
+        url: `/project/pageJobByProjectId`,
         method: 'post',
-        data: { params: { currentPage, size } },
+        data: {
+            "pageRequest": {
+                "pageNumber": currentPage,
+                "pageSize": size
+            },
+            "requestData": {
+                projectId: projectId
+            }
+        },
     });
 }
 /**
@@ -25,7 +33,7 @@ export function getProjectJobList(projectId, currentPage = 1, size = 10) {
 */
 export function getProjectList(data) {
     return deptRequest({
-        url: `/project/select?currentPage=1&size=999`,
+        url: `/project/page`,
         method: 'post',
         data,
     });
