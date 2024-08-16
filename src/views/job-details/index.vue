@@ -190,10 +190,10 @@
               </div>
               <div style="display: flex;justify-content: space-between;">
                 <div class="jobId">
-                  ID: {{ item.fJobId }}
+                  ID: {{ item.jobId }}
                 </div>
                 <div class="count">
-                  耗时:{{ formatSecondsAll(item.fEndTime - item.fStartTime) }}
+                  耗时:{{ formatSecondsAll(item.endDate - item.startDate) }}
                 </div>
               </div>
             </div>
