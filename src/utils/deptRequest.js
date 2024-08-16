@@ -43,6 +43,7 @@ service.interceptors.request.use(
     // Do something before request is sent
     const token = localStorage.getItem('token')
     if (token) {
+      console.log(token, 'token');
       config.headers['Authorization'] = token
     }
     const Times = useGetConfig.getTime()
@@ -50,7 +51,6 @@ service.interceptors.request.use(
     config.headers['FromRoute'] = ''
     // 把时间戳第一次请求放到请求头里
     config.headers.timestamp = Times;
-    console.log(config, 'configconfig');
 
     if (window.salt) {
       config.headers.sign = useGetConfig.getConfig(config, window.salt)

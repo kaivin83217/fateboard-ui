@@ -16,7 +16,7 @@ module.exports = {
         changeOrigin: true,
       },
       '/fateboard-ui/api': {
-        target: 'http://1.fateboard.test.pcp.convcloud.cn:18082',
+        target: 'http://1.hz.fateboard.test.pcp.convcloud.cn:18082',
         changeOrigin: true,
         // pathRewrite: { '^/api': '' },
         pathRewrite: { '/fateboard-ui/api': '' },
@@ -39,7 +39,7 @@ module.exports = {
       },
       '/innovate-api/api': {
         // target: 'http://192.168.50.122:7060',
-        target: 'http://1.org.innovate-api.test.pcp.convcloud.cn:18082',
+        target: 'http://1.hz.innovate-api.test.pcp.convcloud.cn:18082',
         changeOrigin: true
       },
       '/auth/api': {
