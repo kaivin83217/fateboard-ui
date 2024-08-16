@@ -26,6 +26,7 @@ import { saveAs } from 'file-saver'
 import router from '../router'
 import { removeLocal } from './localStorage'
 import store from '../store'
+import useGetConfig from '../utils/changeParams'
 
 // axios.defaults.headers.common['Authorization'] = getToken()
 // create an axios instance
@@ -44,7 +45,18 @@ service.interceptors.request.use(
     if (token) {
       config.headers['Authorization'] = token
     }
-    return config
+    const Times = useGetConfig.getTime()
+    // 把路由带到请求头里
+    config.headers['FromRoute'] = ''
+    // 把时间戳第一次请求放到请求头里
+    config.headers.timestamp = Times;
+    console.log(config, 'configconfig');
+
+    if (window.salt) {
+      config.headers.sign = useGetConfig.getConfig(config, window.salt)
+    }
+    config.headers.authorization = localStorage.getItem('token');
+    return config;
   },
   error => {
     // Do something with request error

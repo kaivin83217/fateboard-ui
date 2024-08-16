@@ -263,6 +263,7 @@ import {
   jobDownload
 } from "@/api/job";
 import { getProjectJobList, getProjectList } from '../../api/dept.api'
+import { getDetailInfo } from '../../api/auth.api'
 import IconHoverAndActive from "@/components/IconHoverAndActive";
 import graphChartHandler from "@/utils/vendor/graphChartHandler";
 import graphOptions from "@/utils/chart-options/graph";
@@ -278,7 +279,7 @@ import DownloadData from "./download/data";
 import { mapGetters, mapActions, mapState } from "vuex";
 import Confirm from "@/views/job-dashboard/board/Confirm";
 import chinese from "@/chinese/Jobdetails.json";
-import Logs from '../job-dashboard/log/Logs.vue'
+import Logs from '../job-dashboard/log/Logs.vue';
 export default {
   name: "JobDetails",
   components: {
@@ -439,6 +440,8 @@ export default {
     } else {
       this.summaryLoading = false;
     }
+    const userInfo = await getDetailInfo()
+    window.salt = userInfo.salt
     const data = await getProjectJobList(this.projectId, 1, 999)
     this.jobList = data.records
     const { records } = await getProjectList({"pageRequest": {
