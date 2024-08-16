@@ -193,7 +193,7 @@
                   ID: {{ item.jobId }}
                 </div>
                 <div class="count">
-                  耗时:{{ formatSecondsAll(item.endDate - item.startDate) }}
+                  耗时:{{ formatSecondsAll(new Data(item.endDate.replace(' ','T')) - new Data(item.startDate.replace(' ','T'))) }}
                 </div>
               </div>
             </div>
