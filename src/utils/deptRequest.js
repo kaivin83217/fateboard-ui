@@ -41,11 +41,11 @@ const service = axios.create({
 service.interceptors.request.use(
   config => {
     // Do something before request is sent
-    const token = localStorage.getItem('token')
-    if (token) {
-      console.log(token, 'token');
-      config.headers['Authorization'] = token
-    }
+    // const token = localStorage.getItem('token')
+    // if (token) {
+    //   console.log(token, 'token');
+    //   config.headers['Authorization'] = token
+    // }
     const Times = useGetConfig.getTime()
     // 把路由带到请求头里
     config.headers['FromRoute'] = ''
