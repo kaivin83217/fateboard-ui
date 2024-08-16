@@ -55,7 +55,6 @@ service.interceptors.request.use(
     if (window.salt) {
       config.headers.sign = useGetConfig.getConfig(config, window.salt)
     }
-    config.headers.authorization = localStorage.getItem('token');
     return config;
   },
   error => {
