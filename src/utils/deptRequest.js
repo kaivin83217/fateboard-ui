@@ -27,6 +27,7 @@ import router from '../router'
 import { removeLocal } from './localStorage'
 import store from '../store'
 import useGetConfig from '../utils/changeParams'
+import * as Base64 from 'js-base64'
 
 // axios.defaults.headers.common['Authorization'] = getToken()
 // create an axios instance
@@ -45,6 +46,7 @@ service.interceptors.request.use(
     if (token) {
       config.headers['Authorization'] = token
     }
+    config.headers['ref'] = Base64.encode(window.location.href.split('/#/')[0] + '/')
     const Times = useGetConfig.getTime()
     // 把路由带到请求头里
     config.headers['FromRoute'] = ''

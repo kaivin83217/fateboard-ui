@@ -6,8 +6,10 @@ function changeParams(params) {
       console.log(params);
 
       if (!Array.isArray(params[k])) {
+
         params[k] = sortJson(params[k]);
       } else {
+        console.log(params[k], 'params[k]');
         params[k] = arrObjSort(params[k])
       }
       console.log('是否进行了排序', params[k]);
@@ -42,7 +44,8 @@ function sortJson(list) {
   const finishObj = {};
   let arr = [];
   console.log(list, 'LIST');
-
+  console.log(list);
+  // debugger
   const acquirekey = Object.keys(list);
   acquirekey.sort((a, b) => {
     return (a + '').localeCompare(b + '');
@@ -62,7 +65,6 @@ function sortJson(list) {
 // 加密后的Path
 function Encryptions(config, encript) {
   console.log(config, 'DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD');
-
   let Path = '';
   if (
     config.params ||
@@ -71,7 +73,8 @@ function Encryptions(config, encript) {
   ) {
     const allData = config.params || {};
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
+    allData['referer'] = config.headers['ref'] ?? '';
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
@@ -80,7 +83,8 @@ function Encryptions(config, encript) {
     const pdata = JSON.parse(JSON.stringify(config.data));
     const allData = { ...pdata };
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
+    allData['referer'] = config.headers['ref'] ?? '';
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
@@ -89,7 +93,8 @@ function Encryptions(config, encript) {
     const allData = { ...pdata };
 
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
+    allData['referer'] = config.headers['ref'] ?? '';
     const Params = changeParams(allData);
     console.log('params', Params);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
@@ -97,7 +102,8 @@ function Encryptions(config, encript) {
   if (!config.params && !config.data) {
     const allData = {};
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
+    allData['referer'] = config.headers['ref'] ?? '';
     if (config.url.includes('?')) {
       const splitUrl = config.url.split('?')
       const url = splitUrl[0]
@@ -123,7 +129,8 @@ function Encryptions(config, encript) {
       }
     }
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
+    allData['referer'] = config.headers['ref'] ?? '';
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
