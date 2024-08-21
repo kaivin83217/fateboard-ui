@@ -73,8 +73,8 @@ function Encryptions(config, encript) {
   ) {
     const allData = config.params || {};
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
-    allData['referer'] = config.headers['ref'] ?? '';
+    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['referer'] = config.headers['ref'];
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
@@ -83,8 +83,8 @@ function Encryptions(config, encript) {
     const pdata = JSON.parse(JSON.stringify(config.data));
     const allData = { ...pdata };
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
-    allData['referer'] = config.headers['ref'] ?? '';
+    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['referer'] = config.headers['ref'];
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
@@ -93,8 +93,8 @@ function Encryptions(config, encript) {
     const allData = { ...pdata };
 
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
-    allData['referer'] = config.headers['ref'] ?? '';
+    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['referer'] = config.headers['ref'];
     const Params = changeParams(allData);
     console.log('params', Params);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
@@ -102,8 +102,8 @@ function Encryptions(config, encript) {
   if (!config.params && !config.data) {
     const allData = {};
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
-    allData['referer'] = config.headers['ref'] ?? '';
+    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['referer'] = config.headers['ref'];
     if (config.url.includes('?')) {
       const splitUrl = config.url.split('?')
       const url = splitUrl[0]
@@ -129,8 +129,8 @@ function Encryptions(config, encript) {
       }
     }
     allData['timestamp'] = config.headers.timestamp;
-    allData['FromRoute'] = config.headers['FromRoute'] ?? '';
-    allData['referer'] = config.headers['ref'] ?? '';
+    allData['FromRoute'] = config.headers['FromRoute'];
+    allData['referer'] = config.headers['ref'];
     const Params = changeParams(allData);
     Path = `${config.baseURL}${config.url}&${Params}&${encript}`;
   }
