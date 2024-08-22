@@ -26,6 +26,8 @@ import { saveAs } from 'file-saver'
 import router from '../router'
 import { removeLocal } from './localStorage'
 import store from '../store'
+import useGetConfig from "@/utils/changeParams"
+// import * as Base64 from 'js-base64'
 
 // axios.defaults.headers.common['Authorization'] = getToken()
 // create an axios instance
@@ -41,9 +43,13 @@ service.interceptors.request.use(
     config => {
         // Do something before request is sent
         const token = localStorage.getItem('token')
+
         if (token) {
             config.headers['Authorization'] = token
         }
+        config.headers.FromRoute = ''
+        config.headers.timestamp = useGetConfig.getTime()
+        config.headers['ref'] = btoa(window.location.href.split('/#/')[0] + '/')
         return config
     },
     error => {
