@@ -4,12 +4,13 @@
  content:拓扑图、算子、作业输出页面
  -->
 <template>
-  <div class="app-container details-container bg-dark" @click="notePopover = false">
+  <div class="app-container details-container bg-dark"
+       @click="notePopover = false">
     <!-- top 去掉 -->
     <div class="header">
       <span>项目名称：{{ projectInfo && projectInfo.projectName }}</span>
       <span>作业ID: {{ jobId }}</span>
-    <!--  <span>业务方：{{ projectInfo && projectInfo.projectJson && projectInfo.projectJson.job_runtime_conf.role.guest[0]
+      <!--  <span>业务方：{{ projectInfo && projectInfo.projectJson && projectInfo.projectJson.job_runtime_conf.role.guest[0]
       }}</span>
       <span>数据方:{{ projectInfo && projectInfo.projectJson &&
         JSON.stringify(projectInfo.projectJson.job_runtime_conf.role.host).replace('[', '').replace(']', '')
@@ -155,19 +156,25 @@
         </div>
       </section> -->
 
-      <section class="section-wrapper echart-section" style="  cursor: pointer;">
+      <section class="section-wrapper echart-section"
+               style="  cursor: pointer;">
         <div class="output-wrapper flex flex-col">
           <!-- <h3 class="section-title">{{ ChineseTopologicalDiagram.OutputsFromJob }}</h3> -->
           <!--DAG-->
           <div class="flex flex-row output-content">
-            <div class="dag-wrapper" style="z-index: 2101;width: 80%;">
+            <div class="dag-wrapper"
+                 style="z-index: 2101;width: 80%;">
               <!-- <div class="flex flex-row flex-center justift-center">
                 <h4 class="output-title">{{ ChineseTopologicalDiagram.MainGraph }}</h4>
                 <p class="output-desc">点击查看详情</p>
               </div> -->
               <!--<div v-if="DAGData" :style="{'min-height':DAGData.component_list.length * 120+'px'}" class="echart-wrapper">-->
-              <div v-if="DAGData" class="echart-wrapper">
-                <dag ref="dagForJobFlow" :dag-info="DAGData" @choose="getDagInstance" @retry="jobRetry" />
+              <div v-if="DAGData"
+                   class="echart-wrapper">
+                <dag ref="dagForJobFlow"
+                     :dag-info="DAGData"
+                     @choose="getDagInstance"
+                     @retry="jobRetry" />
               </div>
             </div>
             <!-- <el-button :disabled="!componentName" type="primary" round
@@ -176,16 +183,23 @@
             </el-button> -->
           </div>
         </div>
-        <el-drawer size="30vh" style="width: 31vh;margin-top: 35px;margin-bottom: 8%;" :withHeader="false" :visible="true"
-          direction="ltr" :show-close="false" :modal="false">
+        <el-drawer size="30vh"
+                   style="width: 31vh;margin-top: 35px;margin-bottom: 8%;"
+                   :withHeader="false"
+                   :visible="true"
+                   direction="ltr"
+                   :show-close="false"
+                   :modal="false">
 
-          <div class="job-list">
+          <!-- <div class="job-list">
             <div class="title">
               <h3>Job列表</h3>
             </div>
-            <div class="job-content" v-for="item in jobList" :key="item.fJobId">
+            <div class="job-content"
+                 v-for="item in jobList"
+                 :key="item.fJobId">
               <div class="timer"
-                :class="{ 'el-icon-success': item.fStatus !== 'failed', 'el-icon-error': item.fStatus === 'failed' }">
+                   :class="{ 'el-icon-success': item.fStatus !== 'failed', 'el-icon-error': item.fStatus === 'failed' }">
                 {{ item.createdTime }}
               </div>
               <div style="display: flex;justify-content: space-between;">
@@ -197,14 +211,22 @@
                 </div>
               </div>
             </div>
-          </div>
-          <div v-loading="paraLoading" class="para-wrapper flex flex-col space-between"
-            style="height: 70%;width: 100%;overflow: auto;">
-            <div class="flex flex-col flex-start para-warpper-content" style="width:100%;">
+          </div> -->
+          <div v-loading="paraLoading"
+               class="para-wrapper flex flex-col space-between"
+               style="height: 100%;width: 100%;overflow: auto;">
+            <div class="flex flex-col flex-start para-warpper-content"
+                 style="width:100%;">
               <!-- <h4 class="para-title">{{ ChineseJobOutput.Parameter }}({{ parameterCount }})</h4> -->
-              <div v-loading="msgLoading" class="msg " style="display:flex;">
-                <el-tree v-if="treeRefresh" ref="foldParameterTree" :data="paramList" :empty-text="''"
-                  :default-expand-all="true" :props="defaultPropsForTree" />
+              <div v-loading="msgLoading"
+                   class="msg "
+                   style="display:flex;">
+                <el-tree v-if="treeRefresh"
+                         ref="foldParameterTree"
+                         :data="paramList"
+                         :empty-text="''"
+                         :default-expand-all="true"
+                         :props="defaultPropsForTree" />
                 <!-- <div v-if="paramList && paramList.length > 0" class="unfold-tree" @click.stop="unfoldAll">
                     {{ treeUnfoldAll ? ChineseJobOutput.foldall : ChineseJobOutput.unfoldall }}
                   </div> -->
@@ -214,21 +236,41 @@
         </el-drawer>
       </section>
     </div>
-    <output-dialog ref="outputDialog" :title="outputTitle" :visible="outputVisible" :model-type="modelOutputType"
-      :component-name="componentName" :job-id="jobId" :role="role" :party-id="partyId" :status="jobInfo.status"
-      @closeDialog="closeDialog" @download="handleDownloadDialog" @filterLogic="handleFilterLogic"
-      @cReporter="downloadFile" @dReporter="downloadFile" />
+    <output-dialog ref="outputDialog"
+                   :title="outputTitle"
+                   :visible="outputVisible"
+                   :model-type="modelOutputType"
+                   :component-name="componentName"
+                   :job-id="jobId"
+                   :role="role"
+                   :party-id="partyId"
+                   :status="jobInfo.status"
+                   @closeDialog="closeDialog"
+                   @download="handleDownloadDialog"
+                   @filterLogic="handleFilterLogic"
+                   @cReporter="downloadFile"
+                   @dReporter="downloadFile" />
 
-    <download-report ref="downloadReport" :download-list="downloadList" :use-logic="useLogic" :table-data="variableMap"
-      @download="handleBeforeDownload" @filterLogic="handleFilterLogic" />
+    <download-report ref="downloadReport"
+                     :download-list="downloadList"
+                     :use-logic="useLogic"
+                     :table-data="variableMap"
+                     @download="handleBeforeDownload"
+                     @filterLogic="handleFilterLogic" />
 
     <download-data ref="downloadData" />
 
-    <canvas v-show="false" id="historyForDetail" width="1" height="1" style="width:1px;height:1px" />
-    <confirm ref="confirm" class="confirm-dialog" />
+    <canvas v-show="false"
+            id="historyForDetail"
+            width="1"
+            height="1"
+            style="width:1px;height:1px" />
+    <confirm ref="confirm"
+             class="confirm-dialog" />
     <div class="log-box">
       <i class="el-icon-d-arrow-left"
-        style="position: absolute;right: 20px;top: 12px;transform: rotate(90deg);cursor: pointer;" @click="openLog"></i>
+         style="position: absolute;right: 20px;top: 12px;transform: rotate(90deg);cursor: pointer;"
+         @click="openLog"></i>
       <logs :ids="ids" />
     </div>
   </div>
@@ -294,7 +336,7 @@ export default {
     Logs,
     Notes: () => import("./notes/index")
   },
-  data() {
+  data () {
     return {
       jobId: this.$route.query.job_id,
       role: this.$route.query.role,
@@ -346,7 +388,7 @@ export default {
       ChineseJobOutput: {},
       isLogShow: false,
       jobList: [],
-      projectInfo: {}
+      projectInfo: { projectName: this.$route.query.projectName || '' }
     };
   },
   computed: {
@@ -360,7 +402,7 @@ export default {
       oldJobId: "jobId"
     }),
     ...mapState("job", ["job"]),
-    otherRoleList() {
+    otherRoleList () {
       const final = JSON.parse(JSON.stringify(this.roleList));
       for (let i = 0; i < final.length; i++) {
         if (this.role === final[i].role.toLowerCase()) {
@@ -370,7 +412,7 @@ export default {
       }
       return final;
     },
-    thisRoleList() {
+    thisRoleList () {
       const final = JSON.parse(JSON.stringify(this.roleList));
       for (let i = 0; i < final.length; i++) {
         if (this.role !== final[i].role.toLowerCase()) {
@@ -401,7 +443,7 @@ export default {
       }
       return check;
     },
-    showingRoleList() {
+    showingRoleList () {
       const final = JSON.parse(JSON.stringify(this.thisRoleList));
       if (final.length <= 3) {
         return final;
@@ -409,7 +451,7 @@ export default {
         return final.slice(0, 3);
       }
     },
-    ids() {
+    ids () {
       return {
         jobId: this.jobId,
         role: this.role,
@@ -419,7 +461,7 @@ export default {
   },
   watch: {
     job: {
-      handler(val) {
+      handler (val) {
         if (val) {
           this.setData(val);
         }
@@ -427,7 +469,7 @@ export default {
       immediate: true
     }
   },
-  async created() {
+  async created () {
     console.log(chinese.Jobdeatils);
     this.ChineseJobdeatils = chinese.Jobdeatils;
     this.ChineseTopologicalDiagram = chinese.TopologicalDiagram;
@@ -440,28 +482,32 @@ export default {
     } else {
       this.summaryLoading = false;
     }
-    const userInfo = await getDetailInfo()
-    window.salt = userInfo.salt
-    const data = await getProjectJobList(this.projectId, 1, 999)
-    this.jobList = data.records
-    const { records } = await getProjectList({"pageRequest": {
-                "pageNumber": 1,
-                "pageSize": 999
-            }})
-    this.projectInfo = records.find(item => item.id === this.projectId)
+    // const userInfo = await getDetailInfo()
+    // console.log(33333)
+    // window.salt = userInfo.salt
+    // const data = await getProjectJobList(this.projectId, 1, 999)
+    // console.log({ data })
+    // this.jobList = data.records
+    // const { records } = await getProjectList({
+    //   "pageRequest": {
+    //     "pageNumber": 1,
+    //     "pageSize": 999
+    //   }
+    // })
+    // this.projectInfo = records.find(item => item.id === this.projectId)
   },
-  mounted() { },
-  updated() {
+  mounted () { },
+  updated () {
     const dom = document.getElementById("sectionWrapperScroll");
     if (this.refreshCheck) {
       dom.scrollTo(0, this.scrollTopPos);
     }
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.closeWebsocket();
     clearInterval(this.timer);
   },
-  beforeMount() {
+  beforeMount () {
     this.breads = [
       // { type: 'content', val: 'Job Overview', click: this.toHistory },
       { type: "content", val: "Dashboard", click: this.toDashboard },
@@ -470,10 +516,10 @@ export default {
   },
   methods: {
     ...mapActions("job", ["cleanJob", "updateJob"]),
-    toHistory() {
+    toHistory () {
       this.toPrevPage("history");
     },
-    toDashboard() {
+    toDashboard () {
       this.toPrevPage("dashboard");
     },
     // shouldShowPopover(item, id) {
@@ -490,16 +536,16 @@ export default {
     //   const acWidth = parseInt(getComputedStyle(document.getElementById('notesP')).width.replace('px', ''))
     //   this.noteHint = width > (acWidth * 3) - 45
     // },
-    measureText(ctx, text, style) {
+    measureText (ctx, text, style) {
       for (const key in style) {
         ctx[key] = style[key];
       }
       return ctx.measureText(text);
     },
-    checkDataSetForOther(dataset) {
+    checkDataSetForOther (dataset) {
       return dataset.split(",");
     },
-    toPrevPage(toPage) {
+    toPrevPage (toPage) {
       // console.log(this.$route)
       let path = null;
       if (!toPage) {
@@ -521,7 +567,7 @@ export default {
       });
     },
 
-    getGraphEchartInstance(echartInstance) {
+    getGraphEchartInstance (echartInstance) {
       this.dagInstance = echartInstance;
       let fnInterval = null;
       const fn = () => {
@@ -545,7 +591,7 @@ export default {
       fnInterval = window.setInterval(fn, 100);
     },
 
-    getDagInstance(data) {
+    getDagInstance (data) {
       if (
         data.model === this.modelNameMap.correlation ||
         data.model === this.modelNameMap.evaluation
@@ -563,7 +609,7 @@ export default {
       );
     },
 
-    clickComponent(component_name, dataIndex, componentType, disable, status) {
+    clickComponent (component_name, dataIndex, componentType, disable, status) {
       let couldBeNeedRefresh = false;
       if (component_name === this.componentName) {
         couldBeNeedRefresh = this.lastStatus !== status;
@@ -593,7 +639,7 @@ export default {
         this.$refs["outputDialog"].refresh();
       }
     },
-    clickComponentChangeStyle(obj, dataIndex) {
+    clickComponentChangeStyle (obj, dataIndex) {
       obj.forEach(item => {
         // item.itemStyle = {}
         item.label = item.sourceLabel;
@@ -601,13 +647,13 @@ export default {
       // obj[dataIndex].itemStyle = { color: '#494ece' }
       obj[dataIndex].label = { color: "#fff", backgroundColor: "#494ece" };
     },
-    visualization() {
+    visualization () {
       // if (this.jobInfo.status === 'running' && this.lastComponentName === this.componentName) {
       //   this.$refs.outputDialog.refresh()
       // }
       this.outputVisible = true;
     },
-    closeWebsocket() {
+    closeWebsocket () {
       // console.log('close Websocket')
       if (this.logWebsocket) {
         this.logWebsocket.close();
@@ -617,7 +663,7 @@ export default {
         this.ws.close();
       }
     },
-    getParams(component_name) {
+    getParams (component_name) {
       const vm = this;
       const para = {
         job_id: this.jobId,
@@ -693,7 +739,7 @@ export default {
           this.parameterCount = 0;
         });
     },
-    formatParams(key, value, level, list) {
+    formatParams (key, value, level, list) {
       if (value && value.constructor === Object) {
         list.push({
           level,
@@ -725,7 +771,7 @@ export default {
         });
       }
     },
-    unfoldAll() {
+    unfoldAll () {
       const vm = this;
       this.treeUnfoldAll = !this.treeUnfoldAll;
       this.treeRefresh = false;
@@ -733,11 +779,11 @@ export default {
         vm.treeRefresh = true;
       });
     },
-    foldForNotes() {
+    foldForNotes () {
       this.foldButtonForNote = !this.foldButtonForNote;
       this.foldPForNote = !this.foldPForNote;
     },
-    sectionMove() {
+    sectionMove () {
       if (this.scrollHoldChange) {
         this.scrollTopPos = document.getElementById(
           "sectionWrapperScroll"
@@ -745,16 +791,16 @@ export default {
         this.refreshCheck = false;
       }
     },
-    sectionWheel() {
+    sectionWheel () {
       this.scrollTopPos = document.getElementById(
         "sectionWrapperScroll"
       ).scrollTop;
       this.refreshCheck = false;
     },
-    closeDialog() {
+    closeDialog () {
       this.outputVisible = false;
     },
-    initJobSocket() {
+    initJobSocket () {
       if (!this.ws) {
         const { jobId, role, partyId } = this;
         if (!jobId || !role || !partyId) {
@@ -783,7 +829,7 @@ export default {
       }
       return this.ws;
     },
-    restartJobWebsocket(name) {
+    restartJobWebsocket (name) {
       retryJob({
         job_id: this.jobId,
         component_name: name
@@ -791,10 +837,10 @@ export default {
         this.initJobSocket();
       });
     },
-    isDone(status) {
+    isDone (status) {
       return ["success", "complete", "failed", "canceled"].includes(status);
     },
-    handleMessage(data) {
+    handleMessage (data) {
       if (!data) {
         return;
       }
@@ -808,7 +854,7 @@ export default {
         }
       }
     },
-    setData(data) {
+    setData (data) {
       const {
         summary_date: { job, dataset: _dataset },
         dependency_data
@@ -826,7 +872,7 @@ export default {
         this.DAGData = this.transformDAGData(dependency_data);
       }
     },
-    transformDataset({ roles, dataset }) {
+    transformDataset ({ roles, dataset }) {
       return Object.keys(roles).map(role => {
         const datasetList = roles[role].map(name => {
           let set = "";
@@ -844,7 +890,7 @@ export default {
         };
       });
     },
-    transformJobInfo(job) {
+    transformJobInfo (job) {
       return {
         submmissionTime: job.fCreateTime
           ? parseTime(new Date(job.fCreateTime))
@@ -856,10 +902,10 @@ export default {
         notes: job.fDescription ? job.fDescription : ""
       };
     },
-    transformDAGData(data) {
+    transformDAGData (data) {
       return data;
     },
-    handleDownloadDialog(command) {
+    handleDownloadDialog (command) {
       if (command === "report") {
         this.handleDownloadReport();
       } else if (command === "data") {
@@ -868,11 +914,11 @@ export default {
         this.handleDownloadModel();
       }
     },
-    handleFilterLogic(filters) {
+    handleFilterLogic (filters) {
       const res = this.$refs.outputDialog.handleFilterLogic(filters);
       this.$refs.downloadReport.logicError(res);
     },
-    handleDownloadModel() {
+    handleDownloadModel () {
       if (this.$refs.downloadReport) {
         // todo: 获取展示名称以及展示数据。
         // 筛选当前的内容。
@@ -896,7 +942,7 @@ export default {
         this.$refs.downloadReport.show();
       }
     },
-    handleDownloadReport() {
+    handleDownloadReport () {
       if (this.$refs.downloadReport) {
         const fileList = this.$refs["outputDialog"].getNames();
         const res = [];
@@ -934,7 +980,7 @@ export default {
         this.$refs.downloadReport.show();
       }
     },
-    transformDownloadList(list) {
+    transformDownloadList (list) {
       return list.map(({ name, type }) => {
         return {
           filename: `${name}.${type}`,
@@ -944,12 +990,12 @@ export default {
         };
       });
     },
-    handleBeforeDownload(args) {
+    handleBeforeDownload (args) {
       this.$nextTick(() => {
         this.$refs["outputDialog"].allSteps(args);
       });
     },
-    handleDownloadData() {
+    handleDownloadData () {
       getComponentCommand({
         job_id: this.jobId,
         role: this.role,
@@ -959,7 +1005,7 @@ export default {
         this.$refs.downloadData && this.$refs.downloadData.show(response.data);
       });
     },
-    jobRetry(name) {
+    jobRetry (name) {
       const vm = this;
       const confirmText = [
         `The job will continue from where it ${this.jobInfo.status}`,
@@ -969,13 +1015,13 @@ export default {
         vm.restartJobWebsocket(name);
       });
     },
-    downloadFile(res) {
+    downloadFile (res) {
       this.$refs.downloadReport.downloadFiles(
         res,
         this.jobId + "_" + this.componentName
       );
     },
-    downloadJobConfig(type) {
+    downloadJobConfig (type) {
       if (!(this.role.toLowerCase() === "arbiter" && type === "runtime")) {
         jobDownload({
           jobId: this.jobId,
@@ -985,25 +1031,26 @@ export default {
         });
       }
     },
-    openLog() {
+    openLog () {
       const logBox = document.querySelector('.log-box')
       const icon = document.querySelector('.el-icon-d-arrow-left')
       if (this.isLogShow) {
-        logBox.style.top = '85%'
+        // logBox.style.top = '85%'
+        logBox.style.bottom = '0'
         logBox.style.height = '15%'
         icon.style.transform = 'rotate(90deg)'
         this.isLogShow = false
       } else {
-        logBox.style.top = '30%'
+        // logBox.style.top = '30%'
         logBox.style.height = '70vh'
         icon.style.transform = 'rotate(-90deg)'
         this.isLogShow = true
       }
     },
-    pad(val, maxLength = 2, fillString = '0') {
+    pad (val, maxLength = 2, fillString = '0') {
       return `${val}`.padStart(maxLength, fillString);
     },
-    formatSecondsAll(seconds, milliSecond = true) {
+    formatSecondsAll (seconds, milliSecond = true) {
       if (isNaN(seconds)) {
         return '--:--:--';
       }
@@ -1018,7 +1065,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "../../styles/details";
+@import '../../styles/details';
 
 .header {
   height: 35px;
@@ -1058,12 +1105,10 @@ export default {
   cursor: default;
 }
 
-
 .job-list {
   border: 1px solid #ccc;
   height: 30%;
   overflow: auto;
-
 
   .title {
     padding: 5px;
@@ -1114,10 +1159,11 @@ export default {
 
 .log-box {
   position: absolute;
-  top: 85%;
+  // top: 85%;
+  bottom: 0;
   left: 0;
   width: 100%;
-  height: 15%;
+  height: 17%;
   z-index: 2300;
   overflow: hidden;
   transition: all 0.5s;

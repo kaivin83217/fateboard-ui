@@ -8,8 +8,13 @@
   <!-- <el-dialog :title="title" :show-close="false" :visible.sync="visible" :fullscreen="fullscreen"
     :close-on-click-modal="false" :modal-append-to-body="false" width="80%" top="47px">
   </el-dialog> -->
-  <el-drawer size="80vh" style="margin-top: 35px;margin-bottom: 8%;" title="执行结果" :visible="true" direction="rtl"
-    :show-close="false" :modal="false">
+  <el-drawer size="80vh"
+             style="margin-top: 35px;margin-bottom: 8%;"
+             title="执行结果"
+             :visible="true"
+             direction="rtl"
+             :show-close="false"
+             :modal="false">
     <!-- <view-switch :fullscreen="fullscreen" @switchFullscreen="switchFullscreen" @switchVisible="switchVisible" /> -->
     <div class="dialog-content">
       <!-- <report-nav :show-refresh="showRefresh" :model-type="modelType" :report-type="reportType"
@@ -18,15 +23,22 @@
       <!-- <el-tabs v-model="activeName" class="dialog-tabs" @tab-click="changeTabs"> -->
       <!-- <el-tab-pane v-if="modelOutputShow" :label="modelName" name="model"> -->
       <h4 v-if="cList.length !== 0">{{ modelName }}</h4>
-      <combination ref="model_output" v-if="cList.length !== 0" :c-list="cList" :visiable="visible"
-        @reporter="combinationReporter" />
+      <combination ref="model_output"
+                   v-if="cList.length !== 0"
+                   :c-list="cList"
+                   :visiable="visible"
+                   @reporter="combinationReporter" />
       <!-- </el-tab-pane> -->
       <!-- <el-tab-pane v-if="dataOutputShow" :label="ChineseJobOutDetail.dataoutput" name="data"> -->
 
       <h4 v-if="dataOutput.length !== 0">{{ ChineseJobOutDetail.dataoutput }}</h4>
-      <DataOutput ref="data_output" v-show="dataOutput.length !== 0" :data="dataOutput" @reporter="dataOutputReporter" />
+      <DataOutput ref="data_output"
+                  v-show="dataOutput.length !== 0"
+                  :data="dataOutput"
+                  @reporter="dataOutputReporter" />
 
-      <div v-if="cList.length === 0 && dataOutput.length === 0" class="template_nodata">No Data</div>
+      <div v-if="cList.length === 0 && dataOutput.length === 0"
+           class="template_nodata">No Data</div>
       <!-- </el-tab-pane> -->
       <!-- <el-tab-pane :label="ChineseJobOutDetail.log" name="log"> -->
       <!-- <log v-if="logInited" :visible="visible" :component-name="componentName" :job-id="jobId" :role="role"
@@ -110,7 +122,7 @@ export default {
       default: ""
     }
   },
-  data() {
+  data () {
     return {
       fullscreen: false,
       activeName: 'model',
@@ -129,7 +141,7 @@ export default {
   },
   computed: {
     ...mapGetters(["modelNameMap"]),
-    modelName() {
+    modelName () {
       let name = this.ChineseJobOutDetail.summary;
       const modelOutputCheck = [
         "boost",
@@ -160,7 +172,7 @@ export default {
       }
       return name;
     },
-    reportType() {
+    reportType () {
       const componentHasReport = [
         "binning",
         "selection",
@@ -226,7 +238,7 @@ export default {
       const has = hasReport || hasData || hasModel;
       return { has, hasReport, hasData, hasModel };
     },
-    dataOutputShow() {
+    dataOutputShow () {
       const componentNotHasDataOutput = [
         "correlation",
         "evaluation",
@@ -239,7 +251,7 @@ export default {
         this.modelType
       );
     },
-    modelOutputShow() {
+    modelOutputShow () {
       const componentNotHasModelOutput = ["columnexpend"];
       return !this.modelType.match(
         new RegExp(`(${componentNotHasModelOutput.join("|")})`)
@@ -247,23 +259,23 @@ export default {
     }
   },
   watch: {
-    componentName() {
+    componentName () {
       if (this.componentName) {
         this.refresh();
         this.dataOutputResponse = null;
       }
     },
-    fullscreen() {
+    fullscreen () {
       this.$refs.model_output.resize();
     },
   },
-  created() {
+  created () {
     this.ChineseJobOutDetail = chinese.JobOutput.JobOutDetail;
     this.currentActiveName();
     this.transformFn = getTransformFn(this.modelType);
   },
   methods: {
-    refresh() {
+    refresh () {
       const param = {
         job_id: this.jobId,
         role: this.role,
@@ -275,7 +287,7 @@ export default {
       this.transformFn = getTransformFn(this.modelType);
       // this.dataOutput = [];
     },
-    refreshAll() {
+    refreshAll () {
       if (this.activeName === "model") {
         this.refresh();
       } else if (this.activeName === "data") {
@@ -283,10 +295,10 @@ export default {
         this.getDataOutputData();
       }
     },
-    switchFullscreen() {
+    switchFullscreen () {
       this.fullscreen = !this.fullscreen;
     },
-    currentActiveName() {
+    currentActiveName () {
       if (this.modelOutputShow) {
         this.activeName = "model";
       } else if (this.dataOutputShow) {
@@ -295,18 +307,18 @@ export default {
         this.activeName = "log";
       }
     },
-    switchVisible() {
+    switchVisible () {
       this.currentActiveName();
       this.dataOutput = [];
       this.$emit("closeDialog");
     },
-    joinComponents(components) {
+    joinComponents (components) {
       return components
         .map(component => this.modelNameMap[component])
         .join("|");
     },
 
-    getResults(param) {
+    getResults (param) {
       // this.transformFn(
       //   {},
       //   {},
@@ -392,7 +404,7 @@ export default {
         }
       });
     },
-    changeTabs(tab) {
+    changeTabs (tab) {
       this.tabIndex = +tab.index;
       this.showRefresh = true;
       switch (+tab.index) {
@@ -413,7 +425,7 @@ export default {
           break;
       }
     },
-    getDataOutputData() {
+    getDataOutputData () {
       const para = {
         job_id: this.jobId,
         role: this.role,
@@ -442,28 +454,28 @@ export default {
         responseHandler(this.dataOutputResponse);
       }
     },
-    getNames() {
+    getNames () {
       return this.$refs["model_output"].getNames();
     },
-    getVariableMap() {
+    getVariableMap () {
       return this.$refs["model_output"].getVariableMap();
     },
-    hasIv() {
+    hasIv () {
       return this.$refs["model_output"].hasIv();
     },
-    allSteps(args) {
+    allSteps (args) {
       return this.$refs["model_output"].allSteps(args);
     },
-    combinationReporter(res) {
+    combinationReporter (res) {
       this.$emit("cReporter", res);
     },
-    dataOutputReporter(res) {
+    dataOutputReporter (res) {
       this.$emit("dReporter", res);
     },
-    handleFilterLogic(filters) {
+    handleFilterLogic (filters) {
       return this.$refs["model_output"].handleFilterLogic(filters);
     },
-    dataDataOutputCheck() {
+    dataDataOutputCheck () {
       this.dataOutput = []
       this.dataOutputResponse = null
       this.getDataOutputData();
@@ -473,7 +485,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "../../../styles/component_custom.scss";
+@import '../../../styles/component_custom.scss';
 
 .dialog-content {
   position: relative;

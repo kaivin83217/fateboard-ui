@@ -2,10 +2,14 @@
   <div class="app-container login-container flex flex-col flex-center">
     <!-- <span class="title">Welcome to FATEBoard</span> -->
     <!-- 当前登录提示内容 -->
-    <hint :type="hintType" :text="hintMsg" :class="{
+    <hint :type="hintType"
+          :text="hintMsg"
+          :class="{
       ['hint_' + hintType]: !!hintMsg
-    }" class="hint">
-      <i slot="prefix" :class="'el-icon-' + hintType" />
+    }"
+          class="hint">
+      <i slot="prefix"
+         :class="'el-icon-' + hintType" />
     </hint>
     <!-- username -->
     <el-form size="mini">
@@ -39,8 +43,10 @@
       </el-form-item> -->
       <!-- login -->
       <el-form-item class="form-item-center">
-        <el-button :type="btnType" class="btn" @click="signIn"
-          style="width: 300px;height: 100%;background: linear-gradient(216deg, #96bcff 0%, #4376ff 100%);">重新登陆</el-button>
+        <el-button :type="btnType"
+                   class="btn"
+                   @click="signIn"
+                   style="width: 300px;height: 100%;background: linear-gradient(216deg, #96bcff 0%, #4376ff 100%);">重新登陆</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -67,7 +73,7 @@
 import Hint from './hint'
 import { mapActions } from 'vuex'
 import { getBoardInfo } from '../../api/innovate.api'
-function checkedLoginState(that) {
+function checkedLoginState (that) {
   const user = localStorage.getItem('CurrentUser') // 用户信息
   if (user) {
     if (!that.$store.user.state.username) {
@@ -87,7 +93,7 @@ export default {
   },
   props: {},
 
-  data() {
+  data () {
     return {
       // 当前有待提示的错误信息
       hintType: 'error',
@@ -112,36 +118,37 @@ export default {
     }
   },
 
-  beforeMount() {
-    // this.initLogin()
+  beforeMount () {
+    this.initLogin()
     console.log(window.location.href);
     window.addEventListener('storage', this.checkedLogin)
     this.$store.dispatch('removeInfo')
   },
-  beforeDestroy() {
+  beforeDestroy () {
     window.removeEventListener('storage', this.checkedLogin)
   },
 
   methods: {
-    // initLogin() {
-    //   this.username = 'admin'
-    //   this.password = 'admin'
-    //   this.signIn()
-    // },
+    initLogin () {
+      console.log({ admin: process.env })
+      this.username = process.env.FATEBOARD_ACCOUNT
+      this.password = process.env.FATEBOARD_PASSWORD
+      this.signIn()
+    },
     ...mapActions({
       login: 'Login'
     }),
-    queryValue(qs, cb) {
+    queryValue (qs, cb) {
       const filterList = this.getAccount()
       cb(filterList.filter(val => (qs ? val.username.match(qs) : true)))
     },
 
-    handleSelector(item) {
+    handleSelector (item) {
       this.username = item.username
       this.password = item.password
     },
 
-    getAccount() {
+    getAccount () {
       if (!this.selectable) {
         let mid = JSON.parse(localStorage.getItem('AccountCache'))
         if (!mid) {
@@ -153,7 +160,7 @@ export default {
       return this.selectable
     },
 
-    setAccount(username, password, def) {
+    setAccount (username, password, def) {
       const cacheData = {
         username: username || this.username,
         password: password || this.password,
@@ -176,7 +183,7 @@ export default {
       localStorage.setItem('AccountCache', JSON.stringify(this.selectable))
     },
 
-    async signIn() {
+    async signIn () {
       // if (!this.username) {
       //   this.errorHint('username should not be empty')
       //   this.usernameHint = true
@@ -202,15 +209,14 @@ export default {
             this.passwordHint = true
           }
         }
-        const data = await getBoardInfo()
+        // const data = await getBoardInfo()
         // 请求返回后台信息
         this.login({
-          username: data.username,
-          password: data.password
+          username: this.username,
+          password: this.password
+        }).then(val => {
+          afterRequest(true)
         })
-          .then(val => {
-            afterRequest(true)
-          })
           .catch(() => {
             afterRequest(false)
           })
@@ -219,18 +225,18 @@ export default {
       }
     },
 
-    errorHint(msg, type) {
+    errorHint (msg, type) {
       this.hintType = type || 'warning'
       this.hintMsg = msg
     },
 
-    errorHintHide() {
+    errorHintHide () {
       this.hintMsg = ''
       this.usernameHint = false
       this.passwordHint = false
     },
 
-    exchangeType() {
+    exchangeType () {
       if (this.inputType === 'text') {
         this.inputType = 'password'
       } else {

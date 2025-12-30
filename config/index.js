@@ -3,7 +3,9 @@
 // see http://vuejs-templates.github.io/webpack for documentation.
 
 const path = require('path')
-
+const ltFateboardUi = '112.74.40.78:5600'
+// const url = 'http://119.23.69.219:3071'
+const url = 'http://112.74.40.78:5600'
 module.exports = {
   dev: {
     // Paths
@@ -12,39 +14,97 @@ module.exports = {
     assetsPublicPath: '/',
     proxyTable: {
       '/fate-api/api': {
-        target: 'http://1.fate-api.dev.pcp.convcloud.cn:18082',
+        // target: 'http://1.fate-api.dev.pcp.convcloud.cn:18082',
+        target: `${url}`,
         changeOrigin: true,
       },
+    
       '/fateboard-ui/api': {
-        target: 'http://1.hz.fateboard.test.pcp.convcloud.cn:18082',
+        // target: 'http://1.hz.fateboard.test.pcp.convcloud.cn:18082',
+        target: `${url}`,
         changeOrigin: true,
-        // pathRewrite: { '^/api': '' },
-        pathRewrite: { '/fateboard-ui/api': '' },
         ws: true
       },
       '/fateboard-ui/websocket': {
-        target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        // target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        target: `ws://${ltFateboardUi}`,
         changeOrigin: true,
-        ws: true
+        ws: true,
+        // pathRewrite: { '/fateboard-ui/websocket': '/websocket' },
+         configure: (proxy, options) => {
+          // 监听代理连接建立
+          proxy.on('proxyReqWs', (proxyReq, req, socket, options, head) => {
+            console.log('🔗 WebSocket代理请求建立:', {
+              target: options.target,
+              url: req.url,
+              headers: req.headers
+            });
+          });
+          
+          // 监听代理连接成功
+          proxy.on('open', (socket) => {
+            console.log('✅ WebSocket代理连接已建立',{socket});
+          });
+          
+          // 监听代理错误
+          proxy.on('error', (err, req, socket) => {
+            console.error('❌ WebSocket代理错误:', err.message);
+          });
+          
+          // 监听代理关闭
+          proxy.on('close', (req, socket, head) => {
+            console.log('🔌 WebSocket代理连接已关闭');
+          });
+        },
       },
       '/fateboard-ui/log': {
-        target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        // target: 'ws://1.dept-ui.dev.pcp.convcloud.cn:18082',
+        target: `ws://${ltFateboardUi}`,
         changeOrigin: true,
-        ws: true
+        ws: true,
+        // pathRewrite: { '/fateboard-ui/log': '/log' },
+         configure: (proxy, options) => {
+          // 监听代理连接建立
+          proxy.on('proxyReqWs', (proxyReq, req, socket, options, head) => {
+            console.log('🔗 WebSocket代理请求建立:', {
+              target: options.target,
+              url: req.url,
+              headers: req.headers
+            });
+          });
+          
+          // 监听代理连接成功
+          proxy.on('open', (socket) => {
+            console.log('✅ WebSocket代理连接已建立',{socket});
+          });
+          
+          // 监听代理错误
+          proxy.on('error', (err, req, socket) => {
+            console.error('❌ WebSocket代理错误:', err.message);
+          });
+          
+          // 监听代理关闭
+          proxy.on('close', (req, socket, head) => {
+            console.log('🔌 WebSocket代理连接已关闭');
+          });
+        },
       },
       '/manager-api/api': {
         // target: 'http://192.168.50.122:7072',
-        target: 'http://1.org.manager-api.test.pcp.convcloud.cn:18082',
+        // target: 'http://1.org.manager-api.test.pcp.convcloud.cn:18082',
+        target: `${url}`,
         changeOrigin: true
       },
       '/innovate-api/api': {
         // target: 'http://192.168.50.122:7060',
-        target: 'http://1.org.innovate-api.test.pcp.convcloud.cn:18082',
+        // target: 'http://1.org.innovate-api.test.pcp.convcloud.cn:18082',
+        target: `${url}`,
         changeOrigin: true
       },
       '/auth/api': {
         // target: 'http://192.168.50.122:7060',
-        target: 'http://1.org.auth-api.test.pcp.convcloud.cn:18082',
+        // target: 'http://1.org.auth-api.test.pcp.convcloud.cn:18082',
+        target: `${url}`,
         changeOrigin: true
       }
     },
