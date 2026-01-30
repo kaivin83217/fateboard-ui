@@ -9,6 +9,7 @@ job_build:
   script:
     - npm install
     - npm run build
+    - echo "CI_PROJECT_DIR = $CI_PROJECT_DIR"
     - mkdir -p /home/kaivin/shared/dist && cp -r web/dist/* /home/kaivin/shared/dist
   artifacts:
     paths:

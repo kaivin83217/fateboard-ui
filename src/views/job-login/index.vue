@@ -42,12 +42,12 @@
         <el-checkbox v-model="willCache" class="checked">remember me</el-checkbox>
       </el-form-item> -->
       <!-- login -->
-      <el-form-item class="form-item-center">
+      <!-- <el-form-item class="form-item-center">
         <el-button :type="btnType"
                    class="btn"
                    @click="signIn"
                    style="width: 300px;height: 100%;background: linear-gradient(216deg, #96bcff 0%, #4376ff 100%);">重新登陆</el-button>
-      </el-form-item>
+      </el-form-item> -->
     </el-form>
   </div>
 </template>

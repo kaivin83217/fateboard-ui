@@ -1,6 +1,7 @@
 <template>
   <section class="app-main bg-dark">
-    <transition name="fade-transform" mode="out-in">
+    <transition name="fade-transform"
+                mode="out-in">
       <!-- or name="fade" -->
       <!-- <router-view :key="key"></router-view> -->
       <router-view />
@@ -46,6 +47,6 @@ export default {
   position: relative;
   overflow: auto;
   /* padding: 0 50px; */
-  background-image: url(../../../assets/bg.png);
+  /* background-image: url(../../../assets/bg.png); */
 }
 </style>
